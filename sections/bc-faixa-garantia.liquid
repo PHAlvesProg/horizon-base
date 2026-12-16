@@ -1,0 +1,48 @@
+{%- liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+  capture bc_anos
+    render 'bc-dados', campo: 'garantia_anos'
+  endcapture
+-%}
+<div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+<div class="section section--page-width bc-faixa{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
+  <div class="bc-faixa-garantia spacing-style" style="{% render 'spacing-style', settings: section.settings %}">
+    {%- render 'bc-selo-garantia', id: section.id, anos: bc_anos -%}
+    <div class="bc-faixa__texto">
+      {%- if section.settings.subtitulo != blank -%}
+        <p class="bc-faixa__kicker">{{ section.settings.subtitulo | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.titulo != blank -%}
+        <h2 class="bc-faixa__titulo">{{ section.settings.titulo | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.texto != blank -%}
+        <div class="rte bc-faixa__rte">{{ section.settings.texto }}</div>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.botao != blank -%}
+      <a class="button" href="{{ section.settings.link }}">{{ section.settings.botao | escape }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Faixa de garantia",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "text", "id": "subtitulo", "label": "Subtítulo", "default": "Garantia Bebeconfort" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "2 anos de garantia. É só registrar." },
+    { "type": "richtext", "id": "texto", "label": "Texto", "default": "<p>Os produtos Bebeconfort saem de fábrica com 1 ano de garantia. Registre o produto aqui no site e ganhe mais 1 ano, de graça. Leva só 2 minutinhos.</p>" },
+    { "type": "text", "id": "botao", "label": "Texto do botão", "default": "Registrar meu produto" },
+    { "type": "url", "id": "link", "label": "Link do botão" },
+    { "type": "color", "id": "background_color", "label": "Fundo", "default": "#00b388" },
+    { "type": "range", "id": "padding-block-start", "label": "Espaço em cima", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding-block-end", "label": "Espaço embaixo", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 72 }
+  ],
+  "presets": [
+    { "name": "Faixa de garantia" }
+  ]
+}
+{% endschema %}

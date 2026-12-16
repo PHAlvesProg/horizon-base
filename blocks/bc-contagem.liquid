@@ -1,0 +1,15 @@
+{%- assign bc_total = closest.collection.all_products_count | default: 0 -%}
+<p class="bc-contagem" {{ block.shopify_attributes }}>
+  {%- if bc_total == 1 -%}1 produto{%- else -%}{{ bc_total }} produtos{%- endif -%}
+</p>
+
+{% schema %}
+{
+  "name": "Contagem de produtos",
+  "tag": null,
+  "settings": [],
+  "presets": [
+    { "name": "Contagem de produtos" }
+  ]
+}
+{% endschema %}

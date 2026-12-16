@@ -1,0 +1,16 @@
+{%- comment -%} Uso: render 'bc-selo-garantia', id: product.id, class: 'bc-selo--card', anos: 2 {%- endcomment -%}
+{%- liquid
+  assign anos = anos | default: 2 | plus: 0
+  assign arco = id | default: 'selo' | prepend: 'bc-arco-'
+-%}
+<svg class="bc-selo {{ class }}" width="110" height="165" viewBox="0 0 100 150" role="img" aria-label="Garantia de {{ anos }} anos, produto oficial">
+  <rect x="1" y="1" width="98" height="148" rx="49" fill="#00B388"/>
+  <circle cx="50" cy="50" r="47" fill="#025957"/>
+  <circle cx="50" cy="50" r="38" fill="none" stroke="#00B388" stroke-width="2"/>
+  <path id="{{ arco }}" d="M 8.5 50 A 41.5 41.5 0 0 1 91.5 50" fill="none"/>
+  <text font-family="Montserrat, sans-serif" font-weight="700" font-size="8.4" letter-spacing="2.4" fill="#fff"><textPath href="#{{ arco }}" startOffset="50%" text-anchor="middle">GARANTIA</textPath></text>
+  <text x="50" y="63" text-anchor="middle" font-family="Comfortaa, sans-serif" font-weight="700" font-size="33" letter-spacing="-1.5" fill="#fff">{% if anos < 10 %}0{% endif %}{{ anos }}</text>
+  <text x="50" y="76" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="7.4" letter-spacing="2.6" fill="#86DCC1">ANOS</text>
+  <text x="50" y="113" text-anchor="middle" font-family="Comfortaa, sans-serif" font-weight="700" font-size="13" fill="#012E2D">Produto</text>
+  <text x="50" y="128" text-anchor="middle" font-family="Comfortaa, sans-serif" font-weight="700" font-size="13" fill="#012E2D">oficial</text>
+</svg>

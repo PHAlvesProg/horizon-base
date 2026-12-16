@@ -9,91 +9,386 @@
  */
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "bc_destaques": {
+      "type": "slideshow",
       "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
+        "slide_bc_marca": {
+          "type": "_slide",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/familia.jpg",
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "toggle_overlay": true,
+            "overlay_color": "#023f3d40",
+            "overlay_style": "solid",
+            "padding-block-start": 48,
+            "padding-block-end": 48,
+            "padding-inline-start": 48,
+            "padding-inline-end": 48
           },
-          "blocks": {}
+          "blocks": {
+            "text_kicker": {
+              "type": "text",
+              "settings": {
+                "text": "<p>chegamos ao Brasil</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-accent--family)",
+                "font_size": "2rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            },
+            "text_titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h1>A Bebeconfort chegou ao Brasil.</h1>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "3.5rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            },
+            "text_frase": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Desde 1936 a Bebeconfort ajuda famílias a aproveitar a rotina. Agora, a sua também.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff",
+                "padding-block-end": 12
+              },
+              "blocks": {}
+            },
+            "group_botoes": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 12,
+                "width": "fit-content",
+                "width_mobile": "fit-content",
+                "height": "fit",
+                "vertical_on_mobile": true
+              },
+              "blocks": {
+                "button_1": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Conheça os produtos",
+                    "link": "/collections/todos-os-produtos-confort",
+                    "open_in_new_tab": false,
+                    "style_class": "button"
+                  },
+                  "blocks": {}
+                },
+                "button_2": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Nossa história",
+                    "link": "/pages/a-bebeconfort",
+                    "open_in_new_tab": false,
+                    "style_class": "button-custom",
+                    "custom_button_background": "rgba(0,0,0,0)",
+                    "custom_button_text": "#ffffff",
+                    "custom_button_border": "#ffffff"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "button_1",
+                "button_2"
+              ]
+            }
+          },
+          "block_order": [
+            "text_kicker",
+            "text_titulo",
+            "text_frase",
+            "group_botoes"
+          ]
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "slide_bc_azur": {
+          "type": "_slide",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0, 0, 0, 0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/cidade.jpg",
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-end",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "toggle_overlay": true,
+            "overlay_color": "#023f3d40",
+            "overlay_style": "solid",
+            "padding-block-start": 48,
+            "padding-block-end": 48,
+            "padding-inline-start": 48,
+            "padding-inline-end": 48
           },
-          "blocks": {}
+          "blocks": {
+            "slide_bc_azur_text_kicker": {
+              "type": "text",
+              "settings": {
+                "text": "<p>fecha com uma mão</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-accent--family)",
+                "font_size": "2rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            },
+            "slide_bc_azur_text_titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Azur: leve e pronto pra cidade.</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "3.5rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            },
+            "slide_bc_azur_text_frase": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Fecha automaticamente com uma mão só, tem encosto reclinável e apoio de pés ajustável. Ele cuida do conforto do bebê enquanto a família aproveita o caminho.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff",
+                "padding-block-end": 12
+              },
+              "blocks": {}
+            },
+            "slide_bc_azur_group_botoes": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 12,
+                "width": "fit-content",
+                "width_mobile": "fit-content",
+                "height": "fit",
+                "vertical_on_mobile": true
+              },
+              "blocks": {
+                "slide_bc_azur_group_botoes_button_1": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Conhecer o Azur",
+                    "link": "/products/azur",
+                    "open_in_new_tab": false,
+                    "style_class": "button"
+                  },
+                  "blocks": {}
+                },
+                "slide_bc_azur_group_botoes_button_2": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Ver travel systems",
+                    "link": "/collections/travel-system-confort",
+                    "open_in_new_tab": false,
+                    "style_class": "button-custom",
+                    "custom_button_background": "rgba(0,0,0,0)",
+                    "custom_button_text": "#ffffff",
+                    "custom_button_border": "#ffffff"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "slide_bc_azur_group_botoes_button_1",
+                "slide_bc_azur_group_botoes_button_2"
+              ]
+            }
+          },
+          "block_order": [
+            "slide_bc_azur_text_kicker",
+            "slide_bc_azur_text_titulo",
+            "slide_bc_azur_text_frase",
+            "slide_bc_azur_group_botoes"
+          ]
+        },
+        "slide_bc_auri": {
+          "type": "_slide",
+          "settings": {
+            "media_type_1": "image",
+            "image_1": "shopify://shop_images/mae-ajusta.jpg",
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "toggle_overlay": true,
+            "overlay_color": "#023f3d40",
+            "overlay_style": "solid",
+            "padding-block-start": 48,
+            "padding-block-end": 48,
+            "padding-inline-start": 48,
+            "padding-inline-end": 48
+          },
+          "blocks": {
+            "slide_bc_auri_text_kicker": {
+              "type": "text",
+              "settings": {
+                "text": "<p>cresce junto</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-accent--family)",
+                "font_size": "2rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            },
+            "slide_bc_auri_text_titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Auri: uma cadeirinha pra infância inteira.</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "3.5rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            },
+            "slide_bc_auri_text_frase": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Do nascimento aos 12 anos, com assento amplo e acolchoado, apoio de cabeça com 14 alturas, 4 posições de reclínio e instalação com o cinto de 3 pontos do carro.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff",
+                "padding-block-end": 12
+              },
+              "blocks": {}
+            },
+            "slide_bc_auri_group_botoes": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 12,
+                "width": "fit-content",
+                "width_mobile": "fit-content",
+                "height": "fit",
+                "vertical_on_mobile": true
+              },
+              "blocks": {
+                "slide_bc_auri_group_botoes_button_1": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Conhecer a Auri",
+                    "link": "/products/auri",
+                    "open_in_new_tab": false,
+                    "style_class": "button"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "slide_bc_auri_group_botoes_button_1"
+              ]
+            }
+          },
+          "block_order": [
+            "slide_bc_auri_text_kicker",
+            "slide_bc_auri_text_titulo",
+            "slide_bc_auri_text_frase",
+            "slide_bc_auri_group_botoes"
+          ]
         }
       },
       "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
+        "slide_bc_marca",
+        "slide_bc_azur",
+        "slide_bc_auri"
       ],
-      "name": "t:names.hero",
+      "name": "Destaques",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
+        "display_mode": "full_frame",
+        "section_width": "full-width",
+        "slideshow_gap": 0,
+        "corner_radius": 0,
+        "slide_height": "large",
+        "content_position": "on-media",
+        "icons_style": "arrows_large",
+        "icons_shape": "none",
+        "slideshow_controls_style": "dots",
+        "autoplay": true,
+        "autoplay_speed": 7,
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     },
-    "product_list_fa6P9H": {
+    "bc_produtos": {
       "type": "product-list",
       "blocks": {
         "static-header": {
           "type": "_product-list-content",
-          "name": "t:names.header",
           "static": true,
           "settings": {
             "content_direction": "row",
@@ -101,46 +396,21 @@
             "horizontal_alignment": "space-between",
             "vertical_alignment": "flex-end",
             "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
             "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
             "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
           "blocks": {
-            "product_list_text_YFtzcL": {
+            "product_list_text": {
               "type": "_product-list-text",
-              "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "text": "<h2>Nossos produtos</h2>",
+                "type_preset": "h2",
                 "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -148,35 +418,29 @@
               },
               "blocks": {}
             },
-            "product_list_button_MWeP9V": {
+            "product_list_button": {
               "type": "_product-list-button",
-              "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
+                "label": "Ver todos",
                 "open_in_new_tab": false,
                 "style_class": "button-unstyled",
                 "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "width_mobile": "fit-content"
               },
               "blocks": {}
             }
           },
           "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
+            "product_list_text",
+            "product_list_button"
           ]
         },
         "static-product-card": {
           "type": "_product-card",
-          "name": "t:names.product_card",
           "static": true,
           "settings": {
             "product_card_gap": 4,
             "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -184,15 +448,12 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "product_card_gallery_677WP3": {
+            "product-card-gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
+                "border_radius": 24,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -200,33 +461,22 @@
               },
               "blocks": {}
             },
-            "product_title_YXxMTj": {
+            "product_title": {
               "type": "product-title",
-              "name": "t:names.product_title",
               "settings": {
-                "width": "100%",
+                "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
+                "type_preset": "h5",
+                "padding-block-start": 8,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
               "blocks": {}
             },
-            "price_JQzVV4": {
+            "price": {
               "type": "price",
-              "name": "t:names.product_price",
               "settings": {
                 "show_sale_price_first": true,
                 "show_installments": false,
@@ -234,11 +484,6 @@
                 "type_preset": "h6",
                 "width": "100%",
                 "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -248,35 +493,597 @@
             }
           },
           "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
+            "product-card-gallery",
+            "product_title",
+            "price"
           ]
         }
       },
-      "name": "t:names.featured_collection",
+      "block_order": [],
+      "name": "Nossos produtos",
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
+        "collection": "todos-os-produtos-confort",
+        "layout_type": "carousel",
+        "carousel_on_mobile": true,
         "max_products": 8,
         "columns": 4,
         "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
+        "columns_gap": 16,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "circle",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    },
+    "bc_marca": {
+      "type": "media-with-content",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/passeio.jpg",
+            "image_position": "cover"
+          },
+          "blocks": {}
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16
+          },
+          "blocks": {
+            "text_bc_kicker": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Bebeconfort desde 1936</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h6"
+              },
+              "blocks": {}
+            },
+            "text_bc_titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Como família, cada momento junto conta.</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2"
+              },
+              "blocks": {}
+            },
+            "text_bc_manuscrita": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Small moments. Big smiles.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-accent--family)",
+                "font_size": "2.5rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            },
+            "text_bc_texto": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Sempre vai ter refeição bagunçada, hora da soneca e passeio em família. A gente faz carrinhos e cadeirinhas que simplesmente funcionam, pra sobrar tempo pro que importa.</p>",
+                "width": "fit-content",
+                "max_width": "narrow",
+                "alignment": "left",
+                "type_preset": "rte"
+              },
+              "blocks": {}
+            },
+            "button_bc_marca": {
+              "type": "button",
+              "settings": {
+                "label": "Conheça a marca",
+                "link": "/pages/a-bebeconfort",
+                "open_in_new_tab": false,
+                "style_class": "button"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_bc_kicker",
+            "text_bc_titulo",
+            "text_bc_manuscrita",
+            "text_bc_texto",
+            "button_bc_marca"
+          ]
+        }
+      },
+      "name": "A marca",
+      "settings": {
+        "media_position": "right",
+        "media_width": "medium",
+        "media_height": "60svh",
+        "section_width": "full-width",
+        "extend_media": true,
+        "background_color": "{{ settings.color_palette.color5 }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "bc_categorias": {
+      "type": "collection-list",
+      "blocks": {
+        "group_bc_titulo": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 12,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit"
+          },
+          "blocks": {
+            "text_bc_titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Explore por categoria</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_bc_titulo"
+          ]
+        },
+        "static-collection-card": {
+          "type": "_collection-card",
+          "static": true,
+          "settings": {
+            "placement": "below_image",
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-start",
+            "collection_card_gap": 4,
+            "border": "none",
+            "border_radius": 0
+          },
+          "blocks": {
+            "collection-card-image": {
+              "type": "_collection-card-image",
+              "static": true,
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_radius": 24
+              },
+              "blocks": {}
+            },
+            "collection-title": {
+              "type": "collection-title",
+              "settings": {
+                "type_preset": "h5",
+                "width": "100%",
+                "alignment": "center",
+                "background": false,
+                "padding-block-start": 8
+              },
+              "blocks": {}
+            },
+            "group_bc_contagem": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "width_mobile": "fill",
+                "height": "fit",
+                "horizontal_alignment_flex_direction_column": "center"
+              },
+              "blocks": {
+                "bc_contagem": {
+                  "type": "bc-contagem",
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "bc_contagem"
+              ]
+            }
+          },
+          "block_order": [
+            "collection-title",
+            "group_bc_contagem"
+          ]
+        }
+      },
+      "block_order": [
+        "group_bc_titulo"
+      ],
+      "name": "Categorias",
+      "settings": {
+        "collection_list": [
+          "carrinhos-confort",
+          "travel-system-confort",
+          "cadeirinhas-confort",
+          "casa-confort"
+        ],
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 16,
         "rows_gap": 24,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "gap": 24,
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    },
+    "bc_garantia": {
+      "type": "bc-faixa-garantia",
+      "name": "Garantia",
+      "settings": {
+        "subtitulo": "Garantia Bebeconfort",
+        "titulo": "2 anos de garantia. É só registrar.",
+        "texto": "<p>Os produtos Bebeconfort saem de fábrica com 1 ano de garantia. Registre o produto aqui no site e ganhe mais 1 ano, de graça. Leva só 2 minutinhos.</p>",
+        "botao": "Registrar meu produto",
+        "link": "/pages/registre-seu-produto",
+        "background_color": "#00b388",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
+    },
+    "bc_servicos": {
+      "type": "section",
+      "blocks": {
+        "text_bc_titulo": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Tudo pra usar bem</h2>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2"
+          },
+          "blocks": {}
+        },
+        "text_bc_intro": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Manual na palma da mão, garantia estendida e um time aqui no Brasil sempre por perto.</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "rte"
+          },
+          "blocks": {}
+        },
+        "group_bc_cartoes": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "gap": 16,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "vertical_on_mobile": true,
+            "padding-block-start": 16
+          },
+          "blocks": {
+            "group_manuais": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "width_mobile": "fill",
+                "height": "fit",
+                "background_color": "{{ settings.color_palette.color2 }}",
+                "border_radius": 24,
+                "padding-block-start": 32,
+                "padding-block-end": 32,
+                "padding-inline-start": 32,
+                "padding-inline-end": 32
+              },
+              "blocks": {
+                "icon": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "clipboard",
+                    "width": 32
+                  },
+                  "blocks": {}
+                },
+                "text_titulo": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Manuais</h3>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h4"
+                  },
+                  "blocks": {}
+                },
+                "text_frase": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Monte, ajuste e limpe sem complicação. Leia no celular.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte"
+                  },
+                  "blocks": {}
+                },
+                "button": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Ver manuais",
+                    "link": "/pages/fale-com-a-gente#manuais",
+                    "open_in_new_tab": false,
+                    "style_class": "button-unstyled"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "icon",
+                "text_titulo",
+                "text_frase",
+                "button"
+              ]
+            },
+            "group_registro": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "width_mobile": "fill",
+                "height": "fit",
+                "background_color": "{{ settings.color_palette.color2 }}",
+                "border_radius": 24,
+                "padding-block-start": 32,
+                "padding-block-end": 32,
+                "padding-inline-start": 32,
+                "padding-inline-end": 32
+              },
+              "blocks": {
+                "group_registro_icon": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "check_box",
+                    "width": 32
+                  },
+                  "blocks": {}
+                },
+                "group_registro_text_titulo": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Registre seu produto</h3>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h4"
+                  },
+                  "blocks": {}
+                },
+                "group_registro_text_frase": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Ganhe mais 1 ano de garantia, de graça, em 2 minutinhos.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte"
+                  },
+                  "blocks": {}
+                },
+                "group_registro_button": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Registrar",
+                    "link": "/pages/registre-seu-produto",
+                    "open_in_new_tab": false,
+                    "style_class": "button-unstyled"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "group_registro_icon",
+                "group_registro_text_titulo",
+                "group_registro_text_frase",
+                "group_registro_button"
+              ]
+            },
+            "group_atendimento": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "width_mobile": "fill",
+                "height": "fit",
+                "background_color": "{{ settings.color_palette.color2 }}",
+                "border_radius": 24,
+                "padding-block-start": 32,
+                "padding-block-end": 32,
+                "padding-inline-start": 32,
+                "padding-inline-end": 32
+              },
+              "blocks": {
+                "group_atendimento_icon": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "chat_bubble",
+                    "width": 32
+                  },
+                  "blocks": {}
+                },
+                "group_atendimento_text_titulo": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Fale com a gente</h3>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h4"
+                  },
+                  "blocks": {}
+                },
+                "group_atendimento_text_frase": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Chat ou formulário, com gente de verdade do outro lado.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte"
+                  },
+                  "blocks": {}
+                },
+                "group_atendimento_button": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Falar com o time",
+                    "link": "/pages/fale-com-a-gente",
+                    "open_in_new_tab": false,
+                    "style_class": "button-unstyled"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "group_atendimento_icon",
+                "group_atendimento_text_titulo",
+                "group_atendimento_text_frase",
+                "group_atendimento_button"
+              ]
+            }
+          },
+          "block_order": [
+            "group_manuais",
+            "group_registro",
+            "group_atendimento"
+          ]
+        }
+      },
+      "block_order": [
+        "text_bc_titulo",
+        "text_bc_intro",
+        "group_bc_cartoes"
+      ],
+      "name": "Serviços",
+      "settings": {
+        "content_direction": "column",
+        "gap": 12,
+        "section_width": "page-width",
+        "padding-block-start": 64,
+        "padding-block-end": 64
+      }
+    },
+    "bc_instagram": {
+      "type": "bc-instagram",
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/1.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/reel/DgsVLn5TgVx/",
+            "video": true
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/2.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/reel/DgfVI7xT-uB/",
+            "video": true
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/3.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/reel/DgaRTUWz-v9/",
+            "video": true
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/4.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/p/DgNXi_YDINf/",
+            "video": false
+          }
+        },
+        "post_5": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/5.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/p/DgKSxp-jPLc/",
+            "video": false
+          }
+        },
+        "post_6": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/6.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/p/Df2PUDTjNBm/",
+            "video": false
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4",
+        "post_5",
+        "post_6"
+      ],
+      "name": "Instagram",
+      "settings": {
+        "subtitulo": "Bebeconfort pelo mundo",
+        "titulo": "Acompanhe a marca no Instagram.",
+        "texto": "<p>No @bebeconfort_eu você vê os pequenos momentos de famílias de vários países. O perfil é global e fala inglês; pra falar com a gente aqui no Brasil, use o <a href=\"/pages/fale-com-a-gente\">chat ou o formulário</a>.</p>",
+        "botao": "Ver no Instagram",
+        "link": "https://www.instagram.com/bebeconfort_eu/",
+        "background_color": "#5dd5cb",
+        "padding-block-start": 72,
+        "padding-block-end": 72
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "bc_destaques",
+    "bc_produtos",
+    "bc_marca",
+    "bc_categorias",
+    "bc_garantia",
+    "bc_servicos",
+    "bc_instagram"
   ]
 }

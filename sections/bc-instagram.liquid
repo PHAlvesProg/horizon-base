@@ -1,0 +1,69 @@
+{%- liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+  assign bc_perfil = section.settings.link | default: 'https://www.instagram.com/bebeconfort_eu/'
+-%}
+<div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+<div class="section section--page-width bc-faixa{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
+  <div class="bc-instagram spacing-style" style="{% render 'spacing-style', settings: section.settings %}">
+    <div class="bc-instagram__posts">
+      {%- for block in section.blocks -%}
+        <a class="bc-instagram__post" href="{{ block.settings.link | default: bc_perfil }}" target="_blank" rel="noopener" aria-label="Abrir {% if block.settings.video %}vídeo{% else %}post{% endif %} {{ forloop.index }} no Instagram" {{ block.shopify_attributes }}>
+          {%- if block.settings.imagem != blank -%}
+            {{ block.settings.imagem | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', widths: '240, 360, 480', sizes: '(min-width: 990px) 16vw, 30vw' }}
+          {%- endif -%}
+          {%- if block.settings.video -%}
+            <span class="bc-instagram__video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+    <div class="bc-faixa__texto">
+      {%- if section.settings.subtitulo != blank -%}
+        <p class="bc-faixa__kicker">{{ section.settings.subtitulo | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.titulo != blank -%}
+        <h2 class="bc-faixa__titulo">{{ section.settings.titulo | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.texto != blank -%}
+        <div class="rte bc-faixa__rte">{{ section.settings.texto }}</div>
+      {%- endif -%}
+      {%- if section.settings.botao != blank -%}
+        <a class="button" href="{{ bc_perfil }}" target="_blank" rel="noopener">{{ section.settings.botao | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Faixa do Instagram",
+  "class": "section-wrapper",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "subtitulo", "label": "Subtítulo", "default": "Bebeconfort pelo mundo" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Acompanhe a marca no Instagram." },
+    { "type": "richtext", "id": "texto", "label": "Texto" },
+    { "type": "text", "id": "botao", "label": "Texto do botão", "default": "Ver no Instagram" },
+    { "type": "url", "id": "link", "label": "Link do perfil", "info": "Vazio, usa o @bebeconfort_eu." },
+    { "type": "color", "id": "background_color", "label": "Fundo", "default": "#5dd5cb" },
+    { "type": "range", "id": "padding-block-start", "label": "Espaço em cima", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding-block-end", "label": "Espaço embaixo", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 72 }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "settings": [
+        { "type": "image_picker", "id": "imagem", "label": "Miniatura" },
+        { "type": "url", "id": "link", "label": "Link do post" },
+        { "type": "checkbox", "id": "video", "label": "É vídeo (reel)", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Faixa do Instagram" }
+  ]
+}
+{% endschema %}

@@ -1,6 +1,7 @@
 {%- if shop.metafields.custom.vitrine_bebeconfort.value -%}
+  {%- capture bc_link -%}{%- render 'bc-dados', produto: closest.product.handle, campo: 'comprar' -%}{%- endcapture -%}
   <div class="bc-comprar" {{ block.shopify_attributes }}>
-    <a class="button bc-comprar__botao" href="{{ shop.metafields.custom.loja_oficial_url.value }}" target="_blank" rel="noopener">
+    <a class="button bc-comprar__botao" href="{{ bc_link | strip | default: shop.metafields.custom.loja_oficial_url.value }}" target="_blank" rel="noopener">
       {{- block.settings.label -}}
     </a>
   </div>
