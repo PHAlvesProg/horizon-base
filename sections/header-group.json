@@ -14,35 +14,67 @@
     "header_announcements_9jGBFp": {
       "type": "header-announcements",
       "blocks": {
-        "announcement_BxgCk9": {
+        "announcement_bc_loja": {
           "type": "_announcement",
           "settings": {
-            "text": "Welcome to our store",
+            "text": "Leve o seu pela nossa loja oficial no Mercado Livre",
             "link": "",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.75rem",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
             "weight": "",
             "letter_spacing": "normal",
-            "case": "none"
+            "case": "none",
+            "text_color": "#ffffff"
+          },
+          "blocks": {}
+        },
+        "announcement_bc_garantia": {
+          "type": "_announcement",
+          "settings": {
+            "text": "2 anos de garantia com registro grátis",
+            "link": "",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": "#ffffff"
+          },
+          "blocks": {}
+        },
+        "announcement_bc_chat": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Ficou com dúvida? Chama a gente no chat",
+            "link": "",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": "#ffffff"
           },
           "blocks": {}
         }
       },
       "block_order": [
-        "announcement_BxgCk9"
+        "announcement_bc_loja",
+        "announcement_bc_garantia",
+        "announcement_bc_chat"
       ],
       "name": "t:names.announcement_bar",
       "settings": {
         "speed": 5,
         "section_width": "page-width",
-        "divider_width": 1,
-        "padding-block-start": 15,
-        "padding-block-end": 15,
-        "divider_color": "{{ settings.color_palette.color3 }}"
+        "divider_width": 0,
+        "padding-block-start": 10,
+        "padding-block-end": 10,
+        "divider_color": "{{ settings.color_palette.color3 }}",
+        "background_color": "{{ settings.color_palette.color4 }}"
       }
     },
     "header_section": {
-      "type": "header",
+      "type": "header-custom",
       "blocks": {
         "header-logo": {
           "type": "_header-logo",
@@ -58,12 +90,12 @@
           "type": "_header-menu",
           "static": true,
           "settings": {
-            "menu": "main-menu",
+            "menu": "main-menu-confort",
             "type_font_primary_size": "0.875rem",
-            "menu_font_style": "inverse",
+            "menu_font_style": "regular",
             "type_font_primary_link": "body",
             "type_case_primary_link": "none",
-            "menu_style": "featured_products",
+            "menu_style": "text",
             "featured_products_aspect_ratio": "4 / 5",
             "featured_collections_aspect_ratio": "16 / 9",
             "image_border_radius": 0,
@@ -78,13 +110,13 @@
       "settings": {
         "logo_position": "left",
         "menu_position": "left",
-        "menu_row": "top",
+        "menu_row": "bottom",
         "show_search": true,
         "search_position": "right",
         "search_row": "top",
-        "show_country": true,
+        "show_country": false,
         "country_selector_style": false,
-        "show_language": true,
+        "show_language": false,
         "localization_font": "heading",
         "localization_font_size": "0.875rem",
         "localization_position": "right",
@@ -92,12 +124,19 @@
         "section_width": "page-width",
         "section_height": "standard",
         "enable_sticky_header": "always",
-        "divider_width": 0,
+        "divider_width": 1,
         "divider_size": "page-width",
-        "border_width": 0,
+        "border_width": 1,
         "enable_transparent_header_home": false,
         "enable_transparent_header_product": false,
-        "enable_transparent_header_collection": false
+        "enable_transparent_header_collection": false,
+        "divider_color": "{{ settings.color_palette.color3 }}",
+        "bottom_border_color": "{{ settings.color_palette.color3 }}",
+        "text_color_top": "{{ settings.color_palette.color1 }}",
+        "background_color_bottom": "{{ settings.color_palette.background }}",
+        "text_color_bottom": "{{ settings.color_palette.color1 }}",
+        "actions_display_style": "icon",
+        "bc_busca_texto": "Busque carrinho, cadeirinha, travel system"
       }
     }
   },

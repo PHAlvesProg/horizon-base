@@ -1,0 +1,79 @@
+/* Vitrine Bebeconfort: carregado pelo header-custom quando o metafield custom.vitrine_bebeconfort está ligado */
+:root {
+  --bc-deep: #025957;
+  --bc-deep-2: #013f3d;
+  --bc-ink: #023f3d;
+  --bc-ink-soft: #2e6461;
+  --bc-verde: #00b388;
+  --bc-verde-tom: #1cbe96;
+  --bc-piscina: #5dd5cb;
+  --bc-piscina-tom: #78ddd4;
+  --bc-sol: #ebea66;
+  --bc-sol-hover: #e1df55;
+  --bc-linha: #d6ece7;
+  --bc-tinta: #eef9f6;
+  --bc-solar:
+    radial-gradient(42% 34% at 50% 104%, rgba(214, 240, 110, .42) 0%, rgba(214, 240, 110, 0) 72%),
+    radial-gradient(70% 62% at 50% 100%, #6edd8c 0%, #22c08c 38%, rgba(0, 179, 136, 0) 78%),
+    radial-gradient(120% 90% at 50% 0%, #013f3d 0%, rgba(1, 63, 61, 0) 70%),
+    linear-gradient(180deg, #025957 0%, #04806f 45%, #00a884 100%);
+  --bc-raio: 24px;
+  --bc-raio-sm: 14px;
+  --bc-ease: cubic-bezier(.23, 1, .32, 1);
+  --bc-espaco-secao: clamp(48px, 7vw, 96px);
+  --bc-manuscrita: "Skriva", "Caveat", "Bradley Hand", cursive;
+
+  --font-body--family: "Montserrat", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body--weight: 500;
+  --font-subheading--family: var(--font-body--family);
+  --font-subheading--weight: 600;
+  --font-heading--family: "Comfortaa", "Quicksand", "Trebuchet MS", system-ui, sans-serif;
+  --font-heading--weight: 700;
+  --font-accent--family: var(--font-heading--family);
+  --font-accent--weight: 700;
+}
+
+body { -webkit-font-smoothing: antialiased; }
+:is(h1, h2, h3, h4, .h1, .h2, .h3, .h4) { line-height: 1.08; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--bc-verde); outline-offset: 2px; }
+
+.bc-manuscrita { font-family: var(--bc-manuscrita); font-weight: 400; letter-spacing: 0; line-height: 1; }
+
+.button, .button-secondary { font-weight: 700; transition: background-color .18s var(--bc-ease), color .18s var(--bc-ease), transform .16s var(--bc-ease); }
+.button:active, .button-secondary:active { transform: scale(.97); }
+
+/* Sem preço e sem carrinho */
+product-price,
+.resource-card__content [ref="priceContainer"],
+.buy-buttons-block,
+sticky-add-to-cart,
+quick-add-component { display: none !important; }
+
+/* Cabeçalho */
+.bc-busca { flex: 1 1 auto; display: flex; justify-content: center; min-width: 0; }
+.bc-busca__campo {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  inline-size: min(100%, 560px); min-block-size: 46px; padding-inline: 20px 8px;
+  border: 1px solid var(--bc-linha); border-radius: 999px; background: var(--bc-tinta);
+  color: var(--bc-ink-soft); font-size: 14px; text-align: start; cursor: text;
+}
+.bc-busca__texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bc-busca__icone { display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--bc-deep); color: #fff; flex: none; }
+.bc-busca__icone svg { inline-size: 16px; block-size: 16px; }
+#header-component[data-menu-style='drawer'] .bc-busca { display: none; }
+@media (max-width: 749px) { .bc-busca { display: none; } }
+
+.bc-onde-comprar { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; margin-inline-start: 12px; padding-block: 12px; }
+.bc-onde-comprar .svg-wrapper { inline-size: 18px; block-size: 18px; }
+@media (max-width: 749px) {
+  .bc-onde-comprar { padding-inline: 12px; margin-inline-start: 6px; }
+  .bc-onde-comprar__texto { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Produto */
+.bc-comprar { inline-size: 100%; }
+.bc-comprar .button { display: flex; justify-content: center; inline-size: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .button-secondary, .button:active, .button-secondary:active { transition: none; transform: none; }
+}

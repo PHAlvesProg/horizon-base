@@ -1,0 +1,27 @@
+{%- if shop.metafields.custom.vitrine_bebeconfort.value -%}
+  <div class="bc-comprar" {{ block.shopify_attributes }}>
+    <a class="button bc-comprar__botao" href="{{ shop.metafields.custom.loja_oficial_url.value }}" target="_blank" rel="noopener">
+      {{- block.settings.label -}}
+    </a>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Comprar no Mercado Livre",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Texto do botão",
+      "default": "Comprar no Mercado Livre"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comprar no Mercado Livre"
+    }
+  ]
+}
+{% endschema %}

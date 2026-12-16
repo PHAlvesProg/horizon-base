@@ -240,6 +240,12 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "bc_comprar": {
+              "type": "bc-comprar",
+              "settings": {
+                "label": "Comprar no Mercado Livre"
+              }
             }
           },
           "block_order": [
@@ -247,6 +253,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "bc_comprar",
             "text_aEtTtq"
           ]
         },
