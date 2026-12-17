@@ -14,6 +14,13 @@
     "bc_assinatura": {
       "type": "section",
       "blocks": {
+        "custom_liquid_bc_arte": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"bc-assinatura__arte\">{% render 'bc-elefantes-linha', id: 'rodape' %}</div>"
+          },
+          "blocks": {}
+        },
         "text_bc_desde": {
           "type": "text",
           "settings": {
@@ -50,6 +57,7 @@
         }
       },
       "block_order": [
+        "custom_liquid_bc_arte",
         "text_bc_desde",
         "text_bc_frase"
       ],

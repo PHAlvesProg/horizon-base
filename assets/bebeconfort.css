@@ -424,3 +424,33 @@ select option:is([value="most-relevant"], [value="best-selling"], [value^="price
   .bc-logo__elefantes { width: 38px; }
   .bc-logo__palavra { font-size: 20px; }
 }
+
+/* Etapa 10: identidade e animações */
+.button:not(.button-unstyled), .button-secondary:not(.button-unstyled), .button-custom:not(.button-unstyled) {
+  min-height: 48px; padding-block: 0; align-items: center; font-size: 15px; font-weight: 700; line-height: 1.2; }
+.bc-pdp__manual .button-secondary, .bc-doc .button-secondary, .bc-barra .bc-barra__botao { min-height: 40px; padding-inline: 16px; font-size: 14px; }
+[id$='__bc_destaques'] .button-custom { background: rgba(255, 255, 255, .16); box-shadow: none; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+[id$='__bc_destaques'] .button-custom:hover { background: rgba(255, 255, 255, .28); }
+.bc-cartao__ver { align-items: center; color: var(--bc-deep); box-shadow: inset 0 0 0 1.5px var(--bc-linha); }
+.bc-cartao__ver:hover { background: var(--bc-tinta); color: var(--bc-deep); }
+
+.bc-selo:not(.bc-selo--cartao) { transform: rotate(-6deg); filter: drop-shadow(0 10px 20px rgba(2, 89, 87, .25)); }
+
+footer > .shopify-section-group-footer-group:first-child .section::before { content: none; }
+div:has(> .bc-assinatura__arte) { display: contents; }
+.bc-assinatura__arte { position: absolute; z-index: -1; left: 50%; top: 18px; width: min(520px, 90%); transform: translateX(-50%); color: #fff; opacity: .35; pointer-events: none; }
+.bc-linha { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.bc-linha__base { stroke-width: 1; opacity: .42; }
+.bc-linha__halo, .bc-linha__luz { stroke-dasharray: 90 910; animation: bc-linha-andar 11s linear infinite; }
+.bc-linha__halo { stroke-width: 4; opacity: .16; }
+.bc-linha__luz { stroke-width: 1.3; opacity: .95; }
+@keyframes bc-linha-andar { to { stroke-dashoffset: -1000; } }
+
+@media (max-width: 749px) {
+  .button.bc-onde-comprar { min-height: 42px; margin-inline-start: 0; }
+  .bc-cartao__acoes .bc-cartao__ver { min-height: 40px; padding-inline: 10px; font-size: 13px; white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .bc-linha__halo, .bc-linha__luz { display: none; }
+}
