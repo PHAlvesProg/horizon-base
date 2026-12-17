@@ -1,0 +1,502 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "bc_banner": {
+      "type": "hero",
+      "name": "Banner",
+      "blocks": {
+        "text_titulo": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>Como família, cada momento junto conta.</h1>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h1",
+            "text_color": "#ffffff",
+            "wrap": "balance"
+          },
+          "blocks": {}
+        },
+        "text_texto": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Não importa quão pequenos pareçam. É deles que as memórias são feitas.</p>",
+            "width": "fit-content",
+            "max_width": "narrow",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "1.125rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#ffffff"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_titulo",
+        "text_texto"
+      ],
+      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/familia.jpg",
+        "content_direction": "column",
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "toggle_overlay": true,
+        "overlay_color": "#025957d9",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "bc_historia": {
+      "type": "section",
+      "name": "História",
+      "blocks": {
+        "group_texto": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit"
+          },
+          "blocks": {
+            "text_kicker": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Desde 1936</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-subheading--family)",
+                "font_size": "0.75rem",
+                "line_height": "normal",
+                "letter_spacing": "loose",
+                "case": "uppercase",
+                "wrap": "pretty",
+                "text_color": "{{ settings.color_palette.color1 }}"
+              },
+              "blocks": {}
+            },
+            "text_titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>90 anos cuidando de famílias. Agora, no Brasil.</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "text_color": "{{ settings.color_palette.color1 }}",
+                "wrap": "balance"
+              },
+              "blocks": {}
+            },
+            "text_texto": {
+              "type": "text",
+              "settings": {
+                "text": "<p>A Bebeconfort nasceu na França, em 1936, e há 90 anos cria produtos que acompanham famílias de vários países em cada fase da infância. Design francês e soluções práticas pra deixar a rotina mais leve e sobrar mais tempo pro que importa.</p><p>Pra gente, a infância é feita de pequenos momentos: o primeiro passeio, a soneca no caminho, a risada no banco de trás. <em>Small moments, big smiles.</em> Agora essa história chega ao Brasil.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "{{ settings.color_palette.color1 }}"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_kicker",
+            "text_titulo",
+            "text_texto"
+          ]
+        },
+        "image_colo": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/colo.jpg",
+            "image_ratio": "adapt",
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "border_radius": 32
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "group_texto",
+        "image_colo"
+      ],
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "vertical_alignment": "center",
+        "gap": 64,
+        "section_width": "page-width",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
+    },
+    "bc_valores": {
+      "type": "section",
+      "name": "Valores",
+      "blocks": {
+        "group_valor_1": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_alignment_flex_direction_column": "flex-end",
+            "gap": 6,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fill",
+            "background_color": "{{ settings.color_palette.color1 }}",
+            "border_radius": 24,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Confiável e segura</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.25rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            },
+            "frase": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Confiança de todo dia, não importa o que o dia traga.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "titulo",
+            "frase"
+          ]
+        },
+        "group_valor_2": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_alignment_flex_direction_column": "flex-end",
+            "gap": 6,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fill",
+            "background_color": "{{ settings.color_palette.color4 }}",
+            "border_radius": 24,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Protetora e acolhedora</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.25rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            },
+            "frase": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Cuida de cada minuto, e do mundo em volta.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "titulo",
+            "frase"
+          ]
+        },
+        "group_valor_3": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_alignment_flex_direction_column": "flex-end",
+            "gap": 6,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fill",
+            "background_color": "{{ settings.color_palette.color5 }}",
+            "border_radius": 24,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Pé no chão e honesta</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.25rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "{{ settings.color_palette.color1 }}"
+              },
+              "blocks": {}
+            },
+            "frase": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Produtos práticos, fáceis de entender e de usar no dia a dia.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "{{ settings.color_palette.color1 }}"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "titulo",
+            "frase"
+          ]
+        },
+        "group_valor_4": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_alignment_flex_direction_column": "flex-end",
+            "gap": 6,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fill",
+            "background_color": "{{ settings.color_palette.color6 }}",
+            "border_radius": 24,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "titulo": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Brincalhona</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "1.25rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "{{ settings.color_palette.color1 }}"
+              },
+              "blocks": {}
+            },
+            "frase": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Ser mãe ou pai é sério, mas não pode perder a graça.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "{{ settings.color_palette.color1 }}"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "titulo",
+            "frase"
+          ]
+        }
+      },
+      "block_order": [
+        "group_valor_1",
+        "group_valor_2",
+        "group_valor_3",
+        "group_valor_4"
+      ],
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": false,
+        "gap": 12,
+        "section_width": "page-width",
+        "padding-block-start": 0,
+        "padding-block-end": 72
+      }
+    },
+    "bc_instagram": {
+      "type": "bc-instagram",
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/1.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/reel/DgsVLn5TgVx/",
+            "video": true
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/2.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/reel/DgfVI7xT-uB/",
+            "video": true
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/3.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/reel/DgaRTUWz-v9/",
+            "video": true
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/4.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/p/DgNXi_YDINf/",
+            "video": false
+          }
+        },
+        "post_5": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/5.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/p/DgKSxp-jPLc/",
+            "video": false
+          }
+        },
+        "post_6": {
+          "type": "post",
+          "settings": {
+            "imagem": "shopify://shop_images/6.jpg",
+            "link": "https://www.instagram.com/bebeconfort_eu/p/Df2PUDTjNBm/",
+            "video": false
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4",
+        "post_5",
+        "post_6"
+      ],
+      "name": "Instagram",
+      "settings": {
+        "subtitulo": "Bebeconfort pelo mundo",
+        "titulo": "Acompanhe a marca no Instagram.",
+        "texto": "<p>No @bebeconfort_eu você vê os pequenos momentos de famílias de vários países. O perfil é global e fala inglês; pra falar com a gente aqui no Brasil, use o <a href=\"/pages/fale-com-a-gente\">chat ou o formulário</a>.</p>",
+        "botao": "Ver no Instagram",
+        "link": "https://www.instagram.com/bebeconfort_eu/",
+        "background_color": "#5dd5cb",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
+    }
+  },
+  "order": [
+    "bc_banner",
+    "bc_historia",
+    "bc_valores",
+    "bc_instagram"
+  ]
+}

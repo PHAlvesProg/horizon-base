@@ -395,3 +395,12 @@ select option:is([value="most-relevant"], [value="best-selling"], [value^="price
 @media (prefers-reduced-motion: reduce) {
   .bc-faq, .bc-faq summary::after, .bc-duvidas__aba { transition: none; }
 }
+
+/* Etapa 08: a Bebeconfort */
+[id$='__bc_faixa'] { --font-h1--size: clamp(32px, 4.6vw, 56px); }
+[id$='__bc_banner'] { --font-h1--size: clamp(32px, 4.6vw, 52px); }
+[id$='__bc_valores'] .layout-panel-flex > .group-block { min-height: 180px; }
+@media (max-width: 749px) {
+  [id$='__bc_valores'] .layout-panel-flex { flex-wrap: wrap; }
+  [id$='__bc_valores'] .layout-panel-flex > .group-block { flex: 1 1 calc(50% - 6px); min-width: 0; min-height: 160px; padding-inline: 16px; }
+}
