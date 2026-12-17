@@ -2,8 +2,10 @@
   {%- capture bc_link -%}{%- render 'bc-dados', produto: closest.product.handle, campo: 'comprar' -%}{%- endcapture -%}
   <div class="bc-comprar" {{ block.shopify_attributes }}>
     <a class="button bc-comprar__botao" href="{{ bc_link | strip | default: shop.metafields.custom.loja_oficial_url.value }}" target="_blank" rel="noopener">
+      <span class="svg-wrapper" aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span>
       {{- block.settings.label -}}
     </a>
+    {%- if block.settings.nota != blank -%}<small class="bc-comprar__nota">{{ block.settings.nota }}</small>{%- endif -%}
   </div>
 {%- endif -%}
 
@@ -17,6 +19,11 @@
       "id": "label",
       "label": "Texto do botão",
       "default": "Comprar no Mercado Livre"
+    },
+    {
+      "type": "text",
+      "id": "nota",
+      "label": "Nota abaixo do botão"
     }
   ],
   "presets": [

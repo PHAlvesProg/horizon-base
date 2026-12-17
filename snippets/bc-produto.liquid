@@ -1,0 +1,191 @@
+{%- comment -%} Partes da página de produto da vitrine, lidas do bc-dados: render 'bc-produto', produto: closest.product, parte: 'intro' {%- endcomment -%}
+{%- if shop.metafields.custom.vitrine_bebeconfort.value and produto != blank -%}
+  {%- assign h = produto.handle -%}
+  {%- case parte -%}
+    {%- when 'trilha' -%}
+      {%- assign bc_categorias = 'carrinhos-confort,cadeirinhas-confort,casa-confort,travel-system-confort' | split: ',' -%}
+      {%- assign bc_pai = blank -%}
+      {%- for bc_handle in bc_categorias -%}
+        {%- assign bc_achou = produto.collections | where: 'handle', bc_handle | first -%}
+        {%- if bc_achou -%}{%- assign bc_pai = bc_achou -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+      {%- render 'bc-trilha', atual: produto.title, pai_titulo: bc_pai.title, pai_url: bc_pai.url -%}
+
+    {%- when 'tipo' -%}
+      {%- capture tipo -%}{%- render 'bc-dados', produto: h, campo: 'tipo' -%}{%- endcapture -%}
+      {%- if tipo != blank -%}<p class="bc-pdp__tipo">{{ tipo | strip | escape }}</p>{%- endif -%}
+
+    {%- when 'manuscrita' -%}
+      {%- capture manuscrita -%}{%- render 'bc-dados', produto: h, campo: 'manuscrita' -%}{%- endcapture -%}
+      {%- if manuscrita != blank -%}<p class="bc-manuscrita bc-pdp__manuscrita">{{ manuscrita | strip | escape }}</p>{%- endif -%}
+
+    {%- when 'cor' -%}
+      {%- capture cores -%}{%- render 'bc-dados', produto: h, campo: 'cores' -%}{%- endcapture -%}
+      {%- assign cor = cores | strip | split: '||' | first | split: '::' -%}
+      {%- if produto.variants.size == 1 and cor[0] != blank -%}
+        <div class="bc-pdp__opcao">
+          <p class="bc-pdp__rotulo">Cor: <span>{{ cor[0] | escape }}</span></p>
+          {%- if cor[1] != blank -%}<span class="bc-pdp__cor" style="--bc-cor: {{ cor[1] }}"></span>{%- endif -%}
+        </div>
+        <style>.product-details variant-picker { display: none; }</style>
+      {%- endif -%}
+
+    {%- when 'configuracoes' -%}
+      {%- capture lista -%}{%- render 'bc-dados', produto: h, campo: 'configuracoes' -%}{%- endcapture -%}
+      {%- assign lista = lista | strip | split: '||' -%}
+      {%- if lista.size > 1 -%}
+        <div class="bc-pdp__opcao">
+          <p class="bc-pdp__rotulo">Configuração</p>
+          <div class="bc-pdp__chips">
+            {%- for item in lista -%}
+              {%- assign alvo = all_products[item] -%}
+              {%- if alvo.id -%}
+                {%- capture rotulo -%}{%- render 'bc-dados', produto: item, campo: 'configuracao' -%}{%- endcapture -%}
+                <a href="{{ alvo.url }}"{% if item == h %} aria-current="page"{% endif %}>{{ rotulo | strip | default: alvo.title | escape }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+    {%- when 'confianca' -%}
+      {%- capture anos -%}{%- render 'bc-dados', campo: 'garantia_anos' -%}{%- endcapture -%}
+      <ul class="bc-pdp__confianca">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><b>{{ anos | strip }} anos de garantia</b><span>com registro</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b>Loja oficial</b><span>no Mercado Livre</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><b>Atendimento</b><span>aqui no Brasil</span></li>
+      </ul>
+
+    {%- when 'acordeoes' -%}
+      {%- assign partes = 'destaques,caracteristicas,caixa,crescimento,manuais,perguntas,garantia' | split: ',' -%}
+      <div class="bc-pdp__acordeoes">
+        {%- for p in partes -%}
+          {%- assign titulo = '' -%}
+          {%- capture conteudo -%}
+            {%- case p -%}
+              {%- when 'destaques' -%}
+                {%- assign titulo = 'Por que você vai gostar' -%}
+                {%- capture dados -%}{%- render 'bc-dados', produto: h, campo: 'destaques' -%}{%- endcapture -%}
+                {%- assign itens = dados | strip | split: '||' -%}
+                {%- for item in itens -%}
+                  {%- assign c = item | split: '::' -%}
+                  <div class="bc-pdp__destaque">
+                    {%- assign foto = images[c[2]] -%}
+                    {%- if foto -%}{{ foto | image_url: width: 160 | image_tag: alt: '', width: 56, height: 56, loading: 'lazy' }}{%- else -%}<span></span>{%- endif -%}
+                    <div><b>{{ c[0] | escape }}</b><span>{{ c[1] | escape }}</span></div>
+                  </div>
+                {%- endfor -%}
+              {%- when 'caracteristicas', 'caixa' -%}
+                {%- if p == 'caixa' -%}
+                  {%- assign titulo = 'O que vem na caixa' -%}
+                  {%- capture dados -%}{%- render 'bc-dados', produto: h, campo: 'na_caixa' -%}{%- endcapture -%}
+                {%- else -%}
+                  {%- capture tipo -%}{%- render 'bc-dados', produto: h, campo: 'tipo' -%}{%- endcapture -%}
+                  {%- if tipo contains 'Cadeirinha' or tipo contains 'Berço' -%}{%- assign titulo = 'Tudo o que ela tem' -%}{%- else -%}{%- assign titulo = 'Tudo o que ele tem' -%}{%- endif -%}
+                  {%- capture dados -%}{%- render 'bc-dados', produto: h, campo: 'caracteristicas' -%}{%- endcapture -%}
+                {%- endif -%}
+                {%- assign itens = dados | strip | split: '||' -%}
+                {%- if itens.size > 0 -%}
+                  <ul>{%- for item in itens -%}<li>{{ item | escape }}</li>{%- endfor -%}</ul>
+                {%- endif -%}
+              {%- when 'crescimento' -%}
+                {%- capture titulo -%}{%- render 'bc-dados', produto: h, campo: 'crescimento_titulo' -%}{%- endcapture -%}
+                {%- capture dados -%}{%- render 'bc-dados', produto: h, campo: 'fases' -%}{%- endcapture -%}
+                {%- assign itens = dados | strip | split: '||' -%}
+                {%- if itens.size > 0 -%}
+                  <div class="bc-pdp__fases">
+                    {%- for item in itens -%}
+                      {%- assign c = item | split: '::' -%}
+                      <div><b>{{ c[0] | escape }}</b><span>{{ c[3] | escape }}</span></div>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              {%- when 'manuais' -%}
+                {%- assign titulo = 'Manuais' -%}
+                {%- capture dados -%}{%- render 'bc-dados', produto: h, campo: 'manuais' -%}{%- endcapture -%}
+                {%- assign itens = dados | strip | split: '||' -%}
+                {%- for item in itens -%}
+                  {%- assign c = item | split: '::' -%}
+                  <div class="bc-pdp__manual">
+                    <span><b>{{ c[0] | escape }}</b><small>{{ c[1] | escape }}</small></span>
+                    {%- if c[2] != blank -%}
+                      <a class="button-secondary" href="{{ c[2] | file_url }}" target="_blank" rel="noopener">PDF</a>
+                    {%- else -%}
+                      <em>Em breve</em>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              {%- when 'perguntas' -%}
+                {%- assign titulo = 'Perguntas frequentes' -%}
+                {%- capture dados -%}{%- render 'bc-dados', produto: h, campo: 'perguntas' -%}{%- endcapture -%}
+                {%- assign itens = dados | strip | split: '||' -%}
+                {%- for item in itens -%}
+                  {%- assign c = item | split: '::' -%}
+                  <div class="bc-pdp__pergunta"><b>{{ c[0] | escape }}</b><span>{{ c[1] | escape }}</span></div>
+                {%- endfor -%}
+              {%- when 'garantia' -%}
+                {%- assign titulo = 'Garantia e registro' -%}
+                {%- capture anos -%}{%- render 'bc-dados', campo: 'garantia_anos' -%}{%- endcapture -%}
+                {%- capture fabrica -%}{%- render 'bc-dados', campo: 'garantia_fabrica' -%}{%- endcapture -%}
+                {%- assign anos = anos | strip | plus: 0 -%}
+                {%- assign fabrica = fabrica | strip | plus: 0 -%}
+                {%- if anos > 0 and fabrica > 0 -%}
+                  {%- assign extra = anos | minus: fabrica -%}
+                  <div class="bc-pdp__garantia">
+                    <span>{{ fabrica }} {% if fabrica == 1 %}ano{% else %}anos{% endif %} de garantia de fábrica e mais {{ extra }} ao registrar o produto aqui no site, de graça.</span>
+                    <a href="{{ routes.root_url | append: '/pages/registre-seu-produto' | replace: '//', '/' }}?produto={{ h }}">Registrar este produto</a>
+                  </div>
+                {%- endif -%}
+            {%- endcase -%}
+          {%- endcapture -%}
+          {%- if conteudo != blank and titulo != blank -%}
+            <details class="bc-pdp__acordeao"{% if forloop.first %} open{% endif %}>
+              <summary>{{ titulo | strip | escape }}</summary>
+              <div class="bc-pdp__painel">{{ conteudo }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+    {%- when 'estilo' -%}
+      {%- capture dados -%}{%- render 'bc-dados', produto: h, campo: 'estilo_de_vida' -%}{%- endcapture -%}
+      {%- assign itens = dados | strip | split: '||' -%}
+      {%- if itens.size > 0 -%}
+        <div class="bc-estilo">
+          {%- for item in itens -%}
+            {%- assign c = item | split: '::' -%}
+            {%- assign foto = images[c[0]] -%}
+            <figure>
+              {%- if foto -%}{{ foto | image_url: width: 1400 | image_tag: alt: c[2], widths: '600, 900, 1200, 1400', sizes: '(max-width: 749px) 100vw, 40vw', loading: 'lazy' }}{%- endif -%}
+              {%- if c[1] != blank -%}<figcaption class="bc-manuscrita">{{ c[1] | escape }}</figcaption>{%- endif -%}
+            </figure>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    {%- when 'pagina' -%}
+      {%- capture anos -%}{%- render 'bc-dados', campo: 'garantia_anos' -%}{%- endcapture -%}
+      {%- capture comprar -%}{%- render 'bc-dados', produto: h, campo: 'comprar' -%}{%- endcapture -%}
+      <div class="bc-pdp__selo" data-bc-selo>{%- render 'bc-selo-garantia', id: produto.id, class: 'bc-selo--pdp', anos: anos -%}</div>
+      <div class="bc-barra" data-bc-barra>
+        <b>{{ produto.title | escape }}</b>
+        <a class="button bc-barra__botao" href="{{ comprar | strip | default: shop.metafields.custom.loja_oficial_url.value }}" target="_blank" rel="noopener">
+          <span class="svg-wrapper" aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span>Comprar
+        </a>
+      </div>
+      <style>
+        [id$='__bc_mais'] :is(.resource-list__slide, .resource-list__item):has(product-card[data-product-id='{{ produto.id }}']) { display: none; }
+      </style>
+      <script>
+        (() => {
+          const selo = document.querySelector('[data-bc-selo]');
+          const galeria = document.querySelector('.product-information__media media-gallery');
+          if (selo && galeria) galeria.append(selo);
+          const barra = document.querySelector('[data-bc-barra]');
+          const caixa = document.querySelector('.bc-comprar');
+          if (!barra || !caixa || !('IntersectionObserver' in window)) return;
+          new IntersectionObserver(([e]) => barra.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(caixa);
+        })();
+      </script>
+  {%- endcase -%}
+{%- endif -%}
