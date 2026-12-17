@@ -454,3 +454,43 @@ div:has(> .bc-assinatura__arte) { display: contents; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   .bc-linha__halo, .bc-linha__luz { display: none; }
 }
+
+/* Etapa 11: elementos globais e cartão */
+.header .menu-list__link { font-weight: 600; }
+.menu-list__link-title { position: relative; }
+.menu-list__link-title::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--bc-verde); transform: scaleX(0); transition: transform .2s var(--bc-ease); }
+.menu-list__link:is(:hover, [aria-current], .menu-list__link--active) .menu-list__link-title::after { transform: scaleX(1); }
+
+[id$='__footer'] .footer-content { border-top: 1px solid rgba(255, 255, 255, .24); }
+div:has(> .bc-logo--rodape) + .text-block { max-width: 32ch; }
+[id$='__utilities'] .utilities { border-top-color: rgba(255, 255, 255, .24); color: rgba(255, 255, 255, .75); }
+
+.bc-assinatura__arte { top: 46%; width: auto; height: 96%; max-width: 100%; aspect-ratio: 359 / 177; transform: translate(-50%, -50%); opacity: .9; }
+.bc-assinatura__arte .bc-linha { width: 100%; height: 100%; }
+
+product-card .card-gallery .product-media__image { transform: scale(.82); transition: transform .45s var(--bc-ease); }
+product-card:hover .card-gallery .product-media__image { transform: scale(.86); }
+product-card [ref='productTitleLink']:hover p { text-decoration: underline; text-decoration-color: var(--bc-verde); text-underline-offset: 4px; }
+.bc-cartao__novo { padding: 3px 9px; font-size: 11px; letter-spacing: .02em; }
+
+@media (max-width: 749px) {
+  #header-component[data-menu-style='drawer'] .header__row--top .header__columns { grid-template-columns: minmax(0, 1fr) 46px 46px; grid-template-areas: 'center rightA rightB'; column-gap: 8px; }
+  #header-component[data-menu-style='drawer'] .header__drawer { grid-area: rightB; }
+  #header-component[data-menu-style='drawer'] .header-logo { justify-self: start; }
+  #header-component[data-menu-style='drawer'] .bc-onde-comprar { display: none; }
+  #header-component[data-menu-style='drawer'] :is(.header__icon--menu, .search-action .header-actions__action) { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: var(--bc-tinta); color: var(--bc-deep); }
+
+  product-card .card-gallery.border-style { border-radius: 18px; }
+  product-card .card-gallery .product-media__image { transform: scale(.88); }
+  product-card:hover .card-gallery .product-media__image { transform: scale(.92); }
+  product-card [ref='productTitleLink'] .custom-font-size, product-card [ref='productTitleLink'] .custom-font-size > * { font-size: 15px; }
+  .bc-cartao__topo { inset: 8px 8px auto; }
+  .bc-cartao__novo { padding: 2px 8px; font-size: 10px; }
+  .bc-selo.bc-selo--cartao { width: 30px; }
+  .bc-cartao__cores i { inline-size: 16px; block-size: 16px; }
+  .bc-cartao__meta { font-size: 12px; line-height: 1.35; }
+  .bc-cartao__comprar { font-size: 12px; line-height: 1.3; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  product-card .card-gallery .product-media__image, product-card:hover .card-gallery .product-media__image { transition: none; }
+}

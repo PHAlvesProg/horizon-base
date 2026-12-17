@@ -123,7 +123,7 @@
           "settings": {
             "menu": "footer-1-confort",
             "heading": "A Bebeconfort",
-            "menu_spacing": 12,
+            "menu_spacing": 8,
             "show_as_accordion": true,
             "accordion_icon": "plus",
             "accordion_dividers": false,
@@ -141,7 +141,7 @@
           "settings": {
             "menu": "footer_2-confort",
             "heading": "Produtos",
-            "menu_spacing": 12,
+            "menu_spacing": 8,
             "show_as_accordion": true,
             "accordion_icon": "plus",
             "accordion_dividers": false,
@@ -159,7 +159,7 @@
           "settings": {
             "menu": "footer_3-confort",
             "heading": "Fale com a gente",
-            "menu_spacing": 12,
+            "menu_spacing": 8,
             "show_as_accordion": true,
             "accordion_icon": "plus",
             "accordion_dividers": false,
@@ -202,7 +202,7 @@
         "section_width": "page-width",
         "gap": 40,
         "background_color": "{{ settings.color_palette.color1 }}",
-        "padding-block-start": 24,
+        "padding-block-start": 32,
         "padding-block-end": 32
       }
     },
@@ -234,8 +234,8 @@
         "gap": 24,
         "background_color": "{{ settings.color_palette.color1 }}",
         "divider_thickness": 1,
-        "padding-block-start": 12,
-        "padding-block-end": 16
+        "padding-block-start": 18,
+        "padding-block-end": 28
       }
     }
   },
