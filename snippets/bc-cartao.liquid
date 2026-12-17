@@ -1,0 +1,39 @@
+{%- comment -%} Partes do cartão da vitrine, chamadas por blocos Liquid personalizado do cartão: render 'bc-cartao', produto: closest.product, parte: 'selo' | 'cores' | 'meta' | 'acoes' {%- endcomment -%}
+{%- if shop.metafields.custom.vitrine_bebeconfort.value and produto != blank -%}
+  {%- case parte -%}
+    {%- when 'selo' -%}
+      {%- capture bc_anos -%}{%- render 'bc-dados', campo: 'garantia_anos' -%}{%- endcapture -%}
+      <div class="bc-cartao__topo">
+        {%- if produto.tags contains 'new' -%}<span class="bc-cartao__novo">Novo</span>{%- endif -%}
+        {%- render 'bc-selo-garantia', id: produto.id, class: 'bc-selo--cartao', anos: bc_anos -%}
+      </div>
+    {%- when 'cores' -%}
+      {%- capture bc_cores -%}{%- render 'bc-dados', produto: produto.handle, campo: 'cores' -%}{%- endcapture -%}
+      {%- assign bc_cores = bc_cores | strip | split: '||' -%}
+      {%- if bc_cores.size > 0 -%}
+        <div class="bc-cartao__cores">
+          {%- for bc_cor in bc_cores -%}
+            {%- assign bc_partes = bc_cor | split: '::' -%}
+            <i style="background: {{ bc_partes[1] }}" title="{{ bc_partes[0] | escape }}"></i>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- when 'meta' -%}
+      {%- capture bc_tipo -%}{%- render 'bc-dados', produto: produto.handle, campo: 'tipo' -%}{%- endcapture -%}
+      {%- capture bc_fase -%}{%- render 'bc-dados', produto: produto.handle, campo: 'fase' -%}{%- endcapture -%}
+      {%- assign bc_tipo = bc_tipo | strip -%}
+      {%- assign bc_fase = bc_fase | strip -%}
+      {%- if bc_tipo != blank -%}
+        <p class="bc-cartao__meta">{{ bc_tipo | escape }}{% if bc_fase != blank %} · {{ bc_fase | escape }}{% endif %}</p>
+      {%- endif -%}
+    {%- when 'acoes' -%}
+      {%- capture bc_comprar -%}{%- render 'bc-dados', produto: produto.handle, campo: 'comprar' -%}{%- endcapture -%}
+      <div class="bc-cartao__acoes">
+        <a class="button-secondary bc-cartao__ver" href="{{ produto.url }}">Ver produto</a>
+        <a class="bc-cartao__comprar" href="{{ bc_comprar | strip | default: shop.metafields.custom.loja_oficial_url.value }}" target="_blank" rel="noopener">
+          <span class="svg-wrapper" aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+          Comprar no Mercado Livre
+        </a>
+      </div>
+  {%- endcase -%}
+{%- endif -%}

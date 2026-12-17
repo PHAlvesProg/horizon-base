@@ -439,7 +439,7 @@
           "type": "_product-card",
           "static": true,
           "settings": {
-            "product_card_gap": 4,
+            "product_card_gap": 6,
             "border": "none",
             "border_radius": 0,
             "padding-block-start": 0,
@@ -468,7 +468,7 @@
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "h5",
-                "padding-block-start": 8,
+                "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -490,12 +490,44 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "bc_selo": {
+              "type": "custom-liquid",
+              "blocks": {},
+              "settings": {
+                "custom_liquid": "{% render 'bc-cartao', produto: closest.product, parte: 'selo' %}"
+              }
+            },
+            "bc_cores": {
+              "type": "custom-liquid",
+              "blocks": {},
+              "settings": {
+                "custom_liquid": "{% render 'bc-cartao', produto: closest.product, parte: 'cores' %}"
+              }
+            },
+            "bc_meta": {
+              "type": "custom-liquid",
+              "blocks": {},
+              "settings": {
+                "custom_liquid": "{% render 'bc-cartao', produto: closest.product, parte: 'meta' %}"
+              }
+            },
+            "bc_acoes": {
+              "type": "custom-liquid",
+              "blocks": {},
+              "settings": {
+                "custom_liquid": "{% render 'bc-cartao', produto: closest.product, parte: 'acoes' %}"
+              }
             }
           },
           "block_order": [
+            "bc_selo",
             "product-card-gallery",
+            "bc_cores",
             "product_title",
-            "price"
+            "bc_meta",
+            "price",
+            "bc_acoes"
           ]
         }
       },
