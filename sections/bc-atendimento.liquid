@@ -1,0 +1,394 @@
+{%- comment -%} Fale com a gente da vitrine, uma parte por seção (topo, dúvidas, manuais ou contato); dados do bc-dados {%- endcomment -%}
+{%- liquid
+  assign parte = section.settings.parte
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+  capture lista
+    render 'bc-dados', campo: 'produtos'
+  endcapture
+  assign handles = lista | strip | split: '||'
+-%}
+<div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+<div class="section section--page-width spacing-style bc-atendimento bc-atendimento--{{ parte }}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}" style="{% render 'spacing-padding', settings: section.settings %}">
+  {%- case parte -%}
+    {%- when 'topo' -%}
+      <div class="bc-ajuda-topo">
+        {%- if section.settings.subtitulo != blank -%}<p class="bc-ajuda-topo__kicker">{{ section.settings.subtitulo | escape }}</p>{%- endif -%}
+        <h1 class="bc-ajuda-topo__titulo">{{ section.settings.titulo | escape }}</h1>
+        {%- if section.settings.texto != blank -%}<p class="bc-ajuda-topo__texto">{{ section.settings.texto | escape }}</p>{%- endif -%}
+        <label class="bc-ajuda-busca">
+          <span class="svg-wrapper" aria-hidden="true">{{ 'icon-search.svg' | inline_asset_content }}</span>
+          <span class="visually-hidden">Buscar dúvida</span>
+          <input type="search" placeholder="{{ section.settings.busca | escape }}" autocomplete="off" data-bc-busca>
+        </label>
+        <nav class="bc-ajuda-nav" aria-label="Nesta página">
+          <a href="#duvidas">Dúvidas</a>
+          <a href="#manuais">Manuais</a>
+          <a href="#garantia">Garantia</a>
+          <a href="#contato">Fale com a gente</a>
+        </nav>
+      </div>
+
+    {%- when 'duvidas' -%}
+      {%- liquid
+        capture gerais
+          render 'bc-dados', campo: 'perguntas_gerais'
+        endcapture
+        assign gerais = gerais | strip | split: '||'
+        assign topicos = '|'
+        assign grupos = ''
+        for item in gerais
+          assign t = item | split: '::' | first | strip
+          assign marca = '|' | append: t | append: '|'
+          if t == blank or topicos contains marca
+            continue
+          endif
+          assign topicos = topicos | append: t | append: '|'
+          assign qs = ''
+          for outro in gerais
+            assign c = outro | split: '::'
+            assign t2 = c[0] | strip
+            if t2 == t
+              assign qs = qs | append: c[1] | append: '::' | append: c[2] | append: '||'
+            endif
+          endfor
+          case t
+            when 'Compra e entrega'
+              assign icone = 'truck'
+            when 'Garantia'
+              assign icone = 'check_box'
+            when 'Uso e cuidados'
+              assign icone = 'washing'
+            else
+              assign icone = 'question_mark'
+          endcase
+          assign grupos = grupos | append: '%%' | append: t | append: '~~-~~' | append: icone | append: '~~' | append: qs
+        endfor
+        assign vistos = ''
+        for item in handles
+          assign h = item | strip
+          capture qs
+            render 'bc-dados', produto: h, campo: 'perguntas'
+          endcapture
+          assign qs = qs | strip
+          if qs == blank or vistos contains qs
+            continue
+          endif
+          assign vistos = vistos | append: qs
+          assign grupos = grupos | append: '%%' | append: all_products[h].title | append: '~~' | append: h | append: '~~-~~' | append: qs
+        endfor
+        assign grupos = grupos | remove_first: '%%' | split: '%%'
+      -%}
+      <div class="bc-duvidas bc-ancora" id="duvidas" data-bc-duvidas>
+        <div class="bc-duvidas__lado">
+          <h2 class="bc-atendimento__titulo">{{ section.settings.titulo | escape }}</h2>
+          {%- if section.settings.texto != blank -%}<p class="bc-atendimento__texto">{{ section.settings.texto | escape }}</p>{%- endif -%}
+          <div class="bc-duvidas__abas" role="tablist" aria-label="Assuntos">
+            {%- for g in grupos -%}
+              {%- assign c = g | split: '~~' -%}
+              {%- assign qs = c[3] | split: '||' -%}
+              <button type="button" role="tab" class="bc-duvidas__aba" id="bc-aba-{{ forloop.index0 }}" aria-controls="bc-grupo-{{ forloop.index0 }}" aria-selected="{{ forloop.first }}" data-aba>
+                {%- if c[1] != '-' -%}
+                  {%- assign p = all_products[c[1]] -%}
+                  {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 96 | image_tag: alt: '', width: 40, height: 40, loading: 'lazy' }}{%- else -%}<span class="bc-duvidas__icone"></span>{%- endif -%}
+                {%- else -%}
+                  <span class="bc-duvidas__icone">{% render 'icon-or-image', icon: c[2], width: 20, class_name: '' %}</span>
+                {%- endif -%}
+                <span>{{ c[0] | escape }}</span>
+                <em>{{ qs.size }}</em>
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <div class="bc-duvidas__lista">
+          {%- for g in grupos -%}
+            {%- assign c = g | split: '~~' -%}
+            {%- assign qs = c[3] | split: '||' -%}
+            <div class="bc-duvidas__grupo" role="tabpanel" id="bc-grupo-{{ forloop.index0 }}" aria-labelledby="bc-aba-{{ forloop.index0 }}" data-grupo{% unless forloop.first %} hidden{% endunless %}>
+              <h3>{{ c[0] | escape }}</h3>
+              {%- for q in qs -%}
+                {%- assign qa = q | split: '::' -%}
+                <details class="bc-faq"{% if forloop.first %} open{% endif %}>
+                  <summary>{{ qa[0] | escape }}</summary>
+                  <p>{{ qa[1] | escape }}</p>
+                </details>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+          <p class="bc-duvidas__vazio" data-bc-vazio hidden>Nada encontrado com esse termo. Tente outra palavra ou <a href="#contato">fale com a gente</a>.</p>
+          {%- if section.settings.mais_texto != blank -%}
+            <div class="bc-duvidas__mais">
+              <span>{{ section.settings.mais_texto | escape }}</span>
+              <a href="#contato">Fale com a gente</a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- assign sep = '' -%}
+      <script type="application/ld+json">
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+          {%- for g in grupos -%}
+            {%- assign c = g | split: '~~' -%}
+            {%- assign qs = c[3] | split: '||' -%}
+            {%- for q in qs -%}
+              {%- assign qa = q | split: '::' -%}
+              {{ sep }}{"@type": "Question", "name": {{ qa[0] | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ qa[1] | json }}}}
+              {%- assign sep = ',' -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        ]}
+      </script>
+
+      <script>
+        (() => {
+          const iniciar = () => {
+            const raiz = document.querySelector('[data-bc-duvidas]');
+            if (!raiz) return;
+            const busca = document.querySelector('[data-bc-busca]');
+            const abas = [...raiz.querySelectorAll('[data-aba]')];
+            const grupos = [...raiz.querySelectorAll('[data-grupo]')];
+            const vazio = raiz.querySelector('[data-bc-vazio]');
+            const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+            let atual = 0;
+            const mostrar = (i) => {
+              atual = i;
+              abas.forEach((a, k) => a.setAttribute('aria-selected', String(k === i)));
+              grupos.forEach((g, k) => {
+                g.hidden = k !== i;
+                g.querySelectorAll('details').forEach((d, j) => { d.hidden = false; d.open = j === 0; });
+              });
+              vazio.hidden = true;
+            };
+            abas.forEach((a, k) => a.addEventListener('click', () => { if (busca) busca.value = ''; mostrar(k); }));
+            if (!busca) return;
+            busca.addEventListener('input', () => {
+              const termo = norm(busca.value.trim());
+              if (!termo) return mostrar(atual);
+              let achou = false;
+              abas.forEach((a) => a.setAttribute('aria-selected', 'false'));
+              grupos.forEach((g) => {
+                let n = 0;
+                g.querySelectorAll('details').forEach((d) => {
+                  const ok = norm(d.textContent).includes(termo);
+                  d.hidden = !ok;
+                  d.open = ok;
+                  if (ok) n++;
+                });
+                g.hidden = !n;
+                if (n) achou = true;
+              });
+              vazio.hidden = achou;
+            });
+            busca.addEventListener('keydown', (e) => {
+              if (e.key !== 'Enter') return;
+              e.preventDefault();
+              raiz.scrollIntoView({ behavior: 'smooth' });
+            });
+          };
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+          else iniciar();
+        })();
+      </script>
+
+    {%- when 'manuais' -%}
+      <div class="bc-ancora" id="manuais">
+        <h2 class="bc-atendimento__titulo">{{ section.settings.titulo | escape }}</h2>
+        {%- if section.settings.texto != blank -%}<p class="bc-atendimento__texto">{{ section.settings.texto | escape }}</p>{%- endif -%}
+        <div class="bc-docs">
+          {%- assign vistos = '' -%}
+          {%- assign titulos = '' -%}
+          {%- for item in handles -%}
+            {%- assign h = item | strip -%}
+            {%- capture dados -%}{%- render 'bc-dados', produto: h, campo: 'manuais' -%}{%- endcapture -%}
+            {%- assign dados = dados | strip -%}
+            {%- if dados == blank or vistos contains dados -%}{%- continue -%}{%- endif -%}
+            {%- assign vistos = vistos | append: dados -%}
+            {%- assign p = all_products[h] -%}
+            {%- assign docs = dados | split: '||' -%}
+            {%- for doc in docs -%}
+              {%- assign c = doc | split: '::' -%}
+              {%- assign marca = '|' | append: c[0] | append: '|' -%}
+              {%- if titulos contains marca -%}{%- continue -%}{%- endif -%}
+              {%- assign titulos = titulos | append: marca -%}
+              <div class="bc-doc">
+                {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 112 | image_tag: alt: '', width: 56, height: 56, loading: 'lazy' }}{%- else -%}<span class="bc-doc__icone"></span>{%- endif -%}
+                <span><strong>{{ c[0] | escape }}</strong><small>{{ c[1] | escape }}</small></span>
+                {%- if c[2] != blank -%}
+                  <a class="button-secondary" href="{{ c[2] | file_url }}" target="_blank" rel="noopener">PDF</a>
+                {%- else -%}
+                  <em>Em breve</em>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- endfor -%}
+          {%- capture termo -%}{%- render 'bc-dados', campo: 'garantia_termo' -%}{%- endcapture -%}
+          {%- assign c = termo | strip | split: '::' -%}
+          {%- if c[0] != blank -%}
+            <div class="bc-doc">
+              <span class="bc-doc__icone">{% render 'icon-or-image', icon: 'check_box', width: 24, class_name: '' %}</span>
+              <span><strong>{{ c[0] | escape }}</strong><small>{{ c[1] | escape }}</small></span>
+              {%- if c[2] != blank -%}
+                <a class="button-secondary" href="{{ c[2] | file_url }}" target="_blank" rel="noopener">PDF</a>
+              {%- else -%}
+                <em>Em breve</em>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+    {%- when 'contato' -%}
+      {%- liquid
+        capture assuntos
+          render 'bc-dados', campo: 'atendimento_assuntos'
+        endcapture
+        capture horario
+          render 'bc-dados', campo: 'atendimento_horario'
+        endcapture
+        assign assuntos = assuntos | strip | split: '||'
+        assign horario = horario | strip
+        assign bc_id = section.id
+      -%}
+      <div class="bc-ancora" id="contato">
+        <h2 class="bc-atendimento__titulo">{{ section.settings.titulo | escape }}</h2>
+        {%- if section.settings.texto != blank -%}<p class="bc-atendimento__texto">{{ section.settings.texto | escape }}</p>{%- endif -%}
+        <div class="bc-contato">
+          {%- form 'contact', id: 'bc-contato-form', class: 'bc-form' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="bc-form__ok" tabindex="-1" data-bc-ok>
+                <strong>Mensagem enviada!</strong>
+                <p>{{ section.settings.prazo | escape }}</p>
+              </div>
+            {%- else -%}
+              {%- if form.errors -%}<div class="bc-form__erro" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+              <fieldset>
+                <legend>Envie uma mensagem</legend>
+                <div class="bc-form__campos">
+                  <div class="bc-form__campo">
+                    <label for="bc-c-nome-{{ bc_id }}">Seu nome</label>
+                    <input type="text" id="bc-c-nome-{{ bc_id }}" name="contact[name]" autocomplete="name" value="{{ form.name }}" required>
+                  </div>
+                  <div class="bc-form__campo">
+                    <label for="bc-c-email-{{ bc_id }}">E-mail</label>
+                    <input type="email" id="bc-c-email-{{ bc_id }}" name="contact[email]" autocomplete="email" value="{{ form.email }}" required>
+                  </div>
+                  <div class="bc-form__campo">
+                    <label for="bc-c-assunto-{{ bc_id }}">Assunto</label>
+                    <div class="bc-form__select">
+                      <select id="bc-c-assunto-{{ bc_id }}" name="contact[Assunto]" required>
+                        <option value="">Escolha</option>
+                        {%- for item in assuntos -%}
+                          {%- assign assunto = item | strip -%}
+                          {%- if assunto != blank -%}<option>{{ assunto | escape }}</option>{%- endif -%}
+                        {%- endfor -%}
+                      </select>
+                      <span class="svg-wrapper" aria-hidden="true">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+                    </div>
+                  </div>
+                  <div class="bc-form__campo">
+                    <label for="bc-c-produto-{{ bc_id }}">Produto</label>
+                    <div class="bc-form__select">
+                      <select id="bc-c-produto-{{ bc_id }}" name="contact[Produto]">
+                        <option value="">Nenhum em especial</option>
+                        {%- for p in section.settings.colecao.products limit: 50 -%}
+                          <option>{{ p.title | escape }}</option>
+                        {%- endfor -%}
+                      </select>
+                      <span class="svg-wrapper" aria-hidden="true">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+                    </div>
+                  </div>
+                  <div class="bc-form__campo bc-form__campo--largo">
+                    <label for="bc-c-pedido-{{ bc_id }}">Número do pedido <span>opcional</span></label>
+                    <input type="text" id="bc-c-pedido-{{ bc_id }}" name="contact[Pedido]" inputmode="numeric" autocomplete="off">
+                  </div>
+                  <div class="bc-form__campo bc-form__campo--largo">
+                    <label for="bc-c-msg-{{ bc_id }}">Mensagem</label>
+                    <textarea id="bc-c-msg-{{ bc_id }}" name="contact[body]" required placeholder="{{ section.settings.placeholder | escape }}">{{ form.body }}</textarea>
+                  </div>
+                </div>
+              </fieldset>
+              <p class="bc-form__erro" data-erro role="alert" hidden></p>
+              <div class="bc-form__envio">
+                <button class="button bc-form__enviar" type="submit">Enviar mensagem</button>
+                {%- if section.settings.prazo != blank -%}<small>{{ section.settings.prazo | escape }}</small>{%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endform -%}
+
+          <aside class="bc-chat">
+            <strong>{{ section.settings.chat_titulo | escape }}</strong>
+            {%- if section.settings.chat_texto != blank -%}<span>{{ section.settings.chat_texto | escape }}</span>{%- endif -%}
+            {%- if section.settings.chat_link != blank -%}
+              <a class="button bc-form__enviar" href="{{ section.settings.chat_link }}" target="_blank" rel="noopener">{{ section.settings.chat_botao | escape }}</a>
+            {%- endif -%}
+            {%- if horario != blank -%}<small>{{ horario | escape }}</small>{%- endif -%}
+          </aside>
+        </div>
+        {%- if section.settings.nota != blank -%}<p class="bc-contato__nota">{{ section.settings.nota | escape }}</p>{%- endif -%}
+      </div>
+
+      <script>
+        (() => {
+          const f = document.getElementById('bc-contato-form');
+          if (!f) return;
+          const ok = f.querySelector('[data-bc-ok]');
+          if (ok) { ok.focus(); return; }
+          f.noValidate = true;
+          const erro = f.querySelector('[data-erro]');
+          const campo = (n) => f.elements[`contact[${n}]`];
+          f.addEventListener('submit', (e) => {
+            erro.hidden = true;
+            f.querySelectorAll('[aria-invalid]').forEach((c) => c.removeAttribute('aria-invalid'));
+            const falha = (msg, c) => { e.preventDefault(); erro.textContent = msg; erro.hidden = false; c.setAttribute('aria-invalid', 'true'); c.focus(); };
+            if (!campo('name').value.trim()) return falha('Conta pra gente seu nome.', campo('name'));
+            if (!/^\S+@\S+\.\S+$/.test(campo('email').value.trim())) return falha('Confira o e-mail: falta o @ ou o domínio.', campo('email'));
+            if (!campo('Assunto').value) return falha('Escolha o assunto, assim a mensagem chega na pessoa certa.', campo('Assunto'));
+            if (campo('body').value.trim().length < 10) return falha('Escreva um pouquinho mais sobre o que aconteceu.', campo('body'));
+          });
+        })();
+      </script>
+  {%- endcase -%}
+</div>
+
+{% schema %}
+{
+  "name": "Fale com a gente",
+  "class": "section-wrapper",
+  "settings": [
+    {
+      "type": "select",
+      "id": "parte",
+      "label": "Parte",
+      "default": "topo",
+      "options": [
+        { "value": "topo", "label": "Topo com busca" },
+        { "value": "duvidas", "label": "Dúvidas" },
+        { "value": "manuais", "label": "Manuais" },
+        { "value": "contato", "label": "Contato" }
+      ]
+    },
+    { "type": "text", "id": "subtitulo", "label": "Subtítulo", "default": "Fale com a gente", "visible_if": "{{ section.settings.parte == 'topo' }}" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Como podemos ajudar?" },
+    { "type": "textarea", "id": "texto", "label": "Texto" },
+    { "type": "text", "id": "busca", "label": "Exemplo na busca", "default": "Ex.: como fecho o carrinho?", "visible_if": "{{ section.settings.parte == 'topo' }}" },
+    { "type": "text", "id": "mais_texto", "label": "Texto depois das dúvidas", "default": "Não achou sua dúvida? Chame o nosso time no chat ou pelo formulário.", "visible_if": "{{ section.settings.parte == 'duvidas' }}" },
+    { "type": "collection", "id": "colecao", "label": "Produtos do formulário", "visible_if": "{{ section.settings.parte == 'contato' }}" },
+    { "type": "text", "id": "placeholder", "label": "Exemplo na mensagem", "default": "Conta o que aconteceu. Se for sobre garantia, a gente pede a foto na resposta.", "visible_if": "{{ section.settings.parte == 'contato' }}" },
+    { "type": "text", "id": "prazo", "label": "Prazo de resposta", "default": "A gente responde por e-mail em até 1 dia útil.", "visible_if": "{{ section.settings.parte == 'contato' }}" },
+    { "type": "text", "id": "chat_titulo", "label": "Título do chat", "default": "Prefere conversar agora?", "visible_if": "{{ section.settings.parte == 'contato' }}" },
+    { "type": "text", "id": "chat_texto", "label": "Texto do chat", "default": "Abra o chat e fale direto com o nosso time.", "visible_if": "{{ section.settings.parte == 'contato' }}" },
+    { "type": "url", "id": "chat_link", "label": "Link do chat", "info": "Sem link, o botão não aparece", "visible_if": "{{ section.settings.parte == 'contato' }}" },
+    { "type": "text", "id": "chat_botao", "label": "Botão do chat", "default": "Abrir o chat", "visible_if": "{{ section.settings.parte == 'contato' }}" },
+    { "type": "text", "id": "nota", "label": "Nota final", "default": "Quer trocar ou devolver? Até 7 dias depois da entrega, você pode pedir direto no Mercado Livre, em Minhas compras.", "visible_if": "{{ section.settings.parte == 'contato' }}" },
+    { "type": "color", "id": "background_color", "label": "Fundo" },
+    { "type": "range", "id": "padding-block-start", "label": "Espaço em cima", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding-block-end", "label": "Espaço embaixo", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 56 }
+  ],
+  "presets": [
+    { "name": "Fale com a gente" }
+  ]
+}
+{% endschema %}

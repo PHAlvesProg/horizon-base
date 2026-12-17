@@ -1,0 +1,91 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "bc_topo": {
+      "type": "bc-atendimento",
+      "name": "Topo",
+      "settings": {
+        "parte": "topo",
+        "subtitulo": "Fale com a gente",
+        "titulo": "Como podemos ajudar?",
+        "texto": "Procure sua dúvida, abra o manual do seu produto ou fale com o nosso time.",
+        "busca": "Ex.: como fecho o carrinho?",
+        "background_color": "#00b388",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "bc_duvidas": {
+      "type": "bc-atendimento",
+      "name": "Dúvidas",
+      "settings": {
+        "parte": "duvidas",
+        "titulo": "Dúvidas frequentes",
+        "texto": "Escolha um assunto ou um produto.",
+        "mais_texto": "Não achou sua dúvida? Chame o nosso time no chat ou pelo formulário.",
+        "padding-block-start": 64,
+        "padding-block-end": 48
+      }
+    },
+    "bc_manuais": {
+      "type": "bc-atendimento",
+      "name": "Manuais",
+      "settings": {
+        "parte": "manuais",
+        "titulo": "Manuais",
+        "texto": "Leia antes do primeiro uso. Na cadeirinha, o manual mostra o caminho certo do cinto em cada fase.",
+        "padding-block-start": 48,
+        "padding-block-end": 72
+      }
+    },
+    "bc_garantia": {
+      "type": "bc-faixa-garantia",
+      "name": "Garantia",
+      "settings": {
+        "subtitulo": "Garantia Bebeconfort",
+        "titulo": "2 anos de garantia. É só registrar.",
+        "texto": "<p>Os produtos Bebeconfort saem de fábrica com 1 ano de garantia. Registre o produto aqui no site e ganhe mais 1 ano, de graça. Leva só 2 minutinhos.</p>",
+        "botao": "Registrar meu produto",
+        "link": "/pages/registre-seu-produto",
+        "ancora": "garantia",
+        "background_color": "#00b388",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
+    },
+    "bc_contato": {
+      "type": "bc-atendimento",
+      "name": "Contato",
+      "settings": {
+        "parte": "contato",
+        "titulo": "Gente de verdade do outro lado.",
+        "texto": "Escreva pra gente ou chame no chat. Quem responde é o nosso time, aqui no Brasil.",
+        "colecao": "todos-os-produtos-confort",
+        "placeholder": "Conta o que aconteceu. Se for sobre garantia, a gente pede a foto na resposta.",
+        "prazo": "A gente responde por e-mail em até 1 dia útil.",
+        "chat_titulo": "Prefere conversar agora?",
+        "chat_texto": "Abra o chat e fale direto com o nosso time.",
+        "chat_link": "",
+        "chat_botao": "Abrir o chat",
+        "nota": "Quer trocar ou devolver? Até 7 dias depois da entrega, você pode pedir direto no Mercado Livre, em Minhas compras.",
+        "padding-block-start": 72,
+        "padding-block-end": 80
+      }
+    }
+  },
+  "order": [
+    "bc_topo",
+    "bc_duvidas",
+    "bc_manuais",
+    "bc_garantia",
+    "bc_contato"
+  ]
+}
