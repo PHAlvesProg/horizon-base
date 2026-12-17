@@ -1,0 +1,20 @@
+{%- comment -%} Marca da vitrine: logo (cabeçalho ou parte 'rodape') e cartão do Instagram (parte 'instagram') {%- endcomment -%}
+{%- if shop.metafields.custom.vitrine_bebeconfort.value -%}
+  {%- if parte == 'instagram' -%}
+    {%- assign bc_url = url | default: 'https://www.instagram.com/bebeconfort_eu/' -%}
+    {%- assign bc_perfil = bc_url | split: 'instagram.com/' | last | remove: '/' -%}
+    <a class="bc-insta-cartao" href="{{ bc_url }}" target="_blank" rel="noopener">
+      <span class="bc-insta-cartao__icone"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{% render 'icon', icon: 'instagram' %}</svg></span>
+      <span><b>Saiba mais sobre a marca</b><small>@{{ bc_perfil }} no Instagram</small></span>
+    </a>
+  {%- else -%}
+    <a class="bc-logo {% if parte == 'rodape' %}bc-logo--rodape{% else %}header-logo{% endif %}" href="{{ routes.root_url }}">
+      {%- if parte == 'rodape' -%}
+        <span class="bc-logo__elefantes" aria-hidden="true"></span>
+      {%- else -%}
+        <img class="bc-logo__elefantes" src="{{ 'bebeconfort-elephants.svg' | file_url }}" alt="" width="46" height="22">
+      {%- endif -%}
+      <span class="bc-logo__palavra">bebeconfort<sup>®</sup></span>
+    </a>
+  {%- endif -%}
+{%- endif -%}

@@ -78,12 +78,10 @@
             "height": "fit"
           },
           "blocks": {
-            "logo_bc": {
-              "type": "logo",
+            "custom_liquid_bc_logo": {
+              "type": "custom-liquid",
               "settings": {
-                "inverse": true,
-                "unit": "pixel",
-                "pixel_height": 40
+                "custom_liquid": "{% render 'bc-logo', parte: 'rodape' %}"
               },
               "blocks": {}
             },
@@ -98,18 +96,18 @@
               },
               "blocks": {}
             },
-            "social_bc": {
-              "type": "social-links",
+            "custom_liquid_bc_instagram": {
+              "type": "custom-liquid",
               "settings": {
-                "instagram_url": "https://www.instagram.com/bebeconfort_eu/"
+                "custom_liquid": "{% render 'bc-logo', parte: 'instagram', url: 'https://www.instagram.com/bebeconfort_eu/' %}"
               },
               "blocks": {}
             }
           },
           "block_order": [
-            "logo_bc",
+            "custom_liquid_bc_logo",
             "text_bc_sobre",
-            "social_bc"
+            "custom_liquid_bc_instagram"
           ]
         },
         "menu_bc_marca": {

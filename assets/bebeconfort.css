@@ -404,3 +404,23 @@ select option:is([value="most-relevant"], [value="best-selling"], [value^="price
   [id$='__bc_valores'] .layout-panel-flex { flex-wrap: wrap; }
   [id$='__bc_valores'] .layout-panel-flex > .group-block { flex: 1 1 calc(50% - 6px); min-width: 0; min-height: 160px; padding-inline: 16px; }
 }
+
+/* Etapa 09: logo, rodapé e Nossos produtos */
+.bc-logo { display: inline-flex; align-items: center; gap: 8px; color: var(--bc-deep); text-decoration: none; }
+.bc-logo__elefantes { flex: none; width: 46px; height: auto; aspect-ratio: 343 / 161; }
+.bc-logo__palavra { display: inline-flex; align-items: flex-start; font-family: var(--font-heading--family); font-size: 23px; font-weight: 700; letter-spacing: -.035em; line-height: 1; white-space: nowrap; }
+.bc-logo__palavra sup { font-size: .32em; font-weight: 500; line-height: 1; margin: .25em 0 0 .1em; }
+.bc-logo--rodape { color: #fff; }
+.bc-logo--rodape .bc-logo__elefantes { background: currentColor; -webkit-mask: var(--bc-elefantes) center / contain no-repeat; mask: var(--bc-elefantes) center / contain no-repeat; }
+.bc-insta-cartao { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 24px; background: rgba(255, 255, 255, .16); color: #fff; text-decoration: none; }
+.bc-insta-cartao:hover { background: rgba(255, 255, 255, .26); }
+.bc-insta-cartao__icone { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--bc-deep); }
+.bc-insta-cartao__icone svg { width: 16px; height: 16px; fill: currentColor; }
+.bc-insta-cartao b { display: block; font-size: 14px; }
+.bc-insta-cartao small { display: block; font-size: 12px; opacity: .8; }
+.bc-mais { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--bc-deep); text-decoration: none; }
+.bc-mais .svg-wrapper { width: 16px; height: 16px; }
+@media (max-width: 749px) {
+  .bc-logo__elefantes { width: 38px; }
+  .bc-logo__palavra { font-size: 20px; }
+}

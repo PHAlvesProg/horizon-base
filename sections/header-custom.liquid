@@ -113,7 +113,11 @@
   endif
 
   capture logo
-    content_for 'block', type: '_header-logo', id: 'header-logo'
+    if bc_vitrine
+      render 'bc-logo'
+    else
+      content_for 'block', type: '_header-logo', id: 'header-logo'
+    endif
   endcapture
 
   capture menu
