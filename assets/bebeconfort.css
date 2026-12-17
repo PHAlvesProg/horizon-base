@@ -494,3 +494,77 @@ product-card [ref='productTitleLink']:hover p { text-decoration: underline; text
 @media (prefers-reduced-motion: reduce) {
   product-card .card-gallery .product-media__image, product-card:hover .card-gallery .product-media__image { transition: none; }
 }
+
+/* Etapa 12: Início e A Bebeconfort */
+[id$='__bc_destaques'] slideshow-component slideshow-slides { min-height: clamp(460px, 62vw, 640px); }
+[id$='__bc_destaques'] .overlay { background:
+  radial-gradient(55% 60% at 88% 8%, rgba(255, 236, 150, .22) 0%, rgba(255, 236, 150, 0) 70%),
+  linear-gradient(90deg, rgba(2, 89, 87, .82) 0%, rgba(2, 89, 87, .46) 38%, rgba(2, 89, 87, 0) 64%),
+  linear-gradient(0deg, rgba(0, 150, 115, .78) 0%, rgba(0, 168, 132, .38) 26%, rgba(0, 179, 136, 0) 46%); }
+[id$='__bc_destaques'] slideshow-slide:has(.slide__content [style*='--horizontal-alignment: flex-end']) .overlay { background:
+  radial-gradient(55% 60% at 12% 8%, rgba(255, 236, 150, .22) 0%, rgba(255, 236, 150, 0) 70%),
+  linear-gradient(270deg, rgba(2, 89, 87, .82) 0%, rgba(2, 89, 87, .46) 38%, rgba(2, 89, 87, 0) 64%),
+  linear-gradient(0deg, rgba(0, 150, 115, .78) 0%, rgba(0, 168, 132, .38) 26%, rgba(0, 179, 136, 0) 46%); }
+[id$='__bc_destaques'] .slide__content .text-block :is(h1, h2) { line-height: 1.02; }
+[id$='__bc_destaques'] .slide__content .text-block:has(+ .group-block) { max-width: 42ch; }
+[id$='__bc_destaques'] .slide__content .text-block:has(+ .group-block) > p { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.45; color: rgba(255, 255, 255, .92); }
+[id$='__bc_destaques'] slideshow-arrows { padding-inline: 16px; }
+[id$='__bc_destaques'] slideshow-container slideshow-arrows .slideshow-control.slideshow-control--shape-circle { width: 46px; height: 46px; min-width: 46px; min-height: 46px; padding: 0; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; opacity: 1; animation: none; }
+[id$='__bc_destaques'] slideshow-container slideshow-arrows .slideshow-control.slideshow-control--shape-circle:hover { background: rgba(255, 255, 255, .3); }
+[id$='__bc_destaques'] .slideshow-control--shape-circle :is(.svg-wrapper, svg) { width: 22px; height: 22px; }
+[id$='__bc_destaques'] slideshow-controls { mix-blend-mode: normal; }
+[id$='__bc_destaques'] .slideshow-controls__dots button { --color: rgba(255, 255, 255, .45); --color-active: #fff; --color-hover: rgba(255, 255, 255, .7); }
+[id$='__bc_destaques'] .slideshow-controls__dots button::after { box-shadow: none; }
+
+[id$='__bc_produtos'] .slideshow-control.slideshow-control--shape-circle { width: 44px; height: 44px; background: var(--bc-tinta); color: var(--bc-deep); box-shadow: 0 6px 16px rgba(2, 89, 87, .12); }
+[id$='__bc_produtos'] .slideshow-control.slideshow-control--shape-circle:hover { background: var(--bc-piscina); }
+
+[id$='__bc_marca'] .section-background { overflow: hidden; }
+[id$='__bc_marca'] .section-background::before { content: ""; position: absolute; border-radius: 50%; background: var(--bc-piscina-tom); width: 46vmax; height: 46vmax; left: -12vmax; top: -22vmax; }
+[id$='__bc_marca'] .section-background::after { content: ""; position: absolute; background: var(--bc-piscina-tom); width: min(760px, 70%); aspect-ratio: 343 / 161; right: -6%; bottom: -14%;
+  -webkit-mask: var(--bc-elefantes) center / contain no-repeat; mask: var(--bc-elefantes) center / contain no-repeat; }
+[id$='__bc_marca'] .media-block { align-self: center; height: auto; aspect-ratio: 5 / 4; border-radius: 32px; overflow: hidden; }
+[id$='__bc_marca'] .text-block h2 { font-size: clamp(30px, 4.4vw, 54px); }
+[id$='__bc_marca'] rte-formatter p { max-width: 52ch; font-size: 17px; }
+
+[id$='__bc_categorias'] .collection-card--image-bg { aspect-ratio: 3 / 4; }
+[id$='__bc_categorias'] .collection-card--image-bg .collection-card__content { padding: 20px; }
+[id$='__bc_categorias'] .collection-card .resource-image__image { transition: transform .6s var(--bc-ease); }
+[id$='__bc_categorias'] .collection-card:hover .resource-image__image { transform: scale(1.05); }
+[id$='__bc_categorias'] .collection-card--image-bg .bc-contagem { color: #fff; opacity: .92; }
+
+[id$='__bc_servicos'] .text-block:has(> p) { max-width: 56ch; }
+[id$='__bc_servicos'] .group-block:has(> .group-block-content > .icon-block) { position: relative; transition: transform .25s var(--bc-ease); }
+[id$='__bc_servicos'] .group-block:has(> .group-block-content > .icon-block):hover { transform: translateY(-4px); }
+[id$='__bc_servicos'] .icon-block { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bc-piscina); color: var(--bc-deep); }
+[id$='__bc_servicos'] .icon-block :is(svg, img) { width: 22px; height: 22px; }
+[id$='__bc_servicos'] .group-block .button-unstyled { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-size: 15px; font-weight: 700; color: var(--bc-deep); text-decoration: none; }
+[id$='__bc_servicos'] .group-block .button-unstyled::after { content: ""; width: 18px; height: 18px; background: currentColor; transition: transform .18s var(--bc-ease);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+[id$='__bc_servicos'] .group-block:hover .button-unstyled::after { transform: translateX(3px); }
+/* o cartão inteiro leva ao link, como no protótipo */
+[id$='__bc_servicos'] .group-block .button-unstyled::before { content: ""; position: absolute; inset: 0; border-radius: 26px; }
+
+[id$='__bc_historia'] .image-block img { aspect-ratio: 5 / 4; object-fit: cover; }
+
+@media (max-width: 749px) {
+  [id$='__bc_destaques'] slideshow-component slideshow-slides { min-height: 520px; }
+  [id$='__bc_destaques'] .overlay, [id$='__bc_destaques'] slideshow-slide:has(.slide__content [style*='--horizontal-alignment: flex-end']) .overlay { background: linear-gradient(0deg, rgba(2, 89, 87, .92) 0%, rgba(0, 150, 115, .6) 45%, rgba(0, 179, 136, .05) 75%, rgba(2, 89, 87, .3) 100%); }
+  [id$='__bc_destaques'] .slide__content { padding-block-end: 64px; }
+  [id$='__bc_destaques'] .slide__content .layout-panel-flex--column { align-items: flex-start; justify-content: flex-end; }
+  [id$='__bc_destaques'] .slide__content .text-block, [id$='__bc_destaques'] .slide__content .text-block > * { text-align: start; }
+  [id$='__bc_destaques'] .slide__content .text-block { align-items: flex-start; }
+  [id$='__bc_destaques'] .slide__content .text-block:has(> :is(h1, h2)), [id$='__bc_destaques'] .slide__content .text-block > :is(h1, h2) { font-size: clamp(28px, 8vw, 38px); }
+  [id$='__bc_destaques'] slideshow-arrows { display: none; }
+
+  [id$='__bc_marca'] .media-with-content.section--page-width { grid-template-areas: 'margin-left content margin-right' 'margin-left media margin-right'; }
+  [id$='__bc_marca'] rte-formatter p { font-size: 16px; }
+
+  [id$='__bc_categorias'] .collection-card--image-bg { aspect-ratio: 4 / 5; }
+  [id$='__bc_categorias'] .collection-card--image-bg, [id$='__bc_categorias'] .collection-card__image { border-radius: 22px; }
+  [id$='__bc_categorias'] .collection-card--image-bg .collection-card__content { padding: 14px; }
+  [id$='__bc_categorias'] .collection-card .text-block, [id$='__bc_categorias'] .collection-card .text-block > * { font-size: 18px; }
+
+  [id$='__bc_servicos'] .group-block:has(> .group-block-content > .icon-block) { padding: 20px; }
+}
