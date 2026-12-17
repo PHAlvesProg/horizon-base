@@ -1,0 +1,88 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "bc_faixa": {
+      "type": "section",
+      "blocks": {
+        "text_kicker": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Registre seu produto</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "text_color": "#ffffff"
+          },
+          "blocks": {}
+        },
+        "text_titulo": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>Ganhe mais 1 ano de garantia.</h1>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h1",
+            "text_color": "{{ settings.color_palette.color1 }}"
+          },
+          "blocks": {}
+        },
+        "text_texto": {
+          "type": "text",
+          "settings": {
+            "text": "<p>1 ano de fábrica + 1 com o registro gratuito: 2 anos pra aproveitar sem preocupação. Leva uns 2 minutinhos.</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font_size": "1.125rem",
+            "text_color": "#ffffff"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_kicker",
+        "text_titulo",
+        "text_texto"
+      ],
+      "name": "Topo do registro",
+      "settings": {
+        "content_direction": "column",
+        "gap": 10,
+        "section_width": "page-width",
+        "background_color": "{{ settings.color_palette.color4 }}",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "bc_registro": {
+      "type": "bc-registro",
+      "settings": {
+        "colecao": "todos-os-produtos-confort",
+        "titulo": "Como funciona",
+        "passos": "<p><strong>1.</strong> Escolha o produto e informe a data da compra.</p><p><strong>2.</strong> Deixe seu nome e e-mail para a confirmação.</p><p><strong>3.</strong> Pronto: sua garantia passa a valer 2 anos a partir da compra.</p>",
+        "termo": "",
+        "padding-block-start": 56,
+        "padding-block-end": 72
+      }
+    }
+  },
+  "order": [
+    "bc_faixa",
+    "bc_registro"
+  ]
+}

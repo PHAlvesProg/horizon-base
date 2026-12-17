@@ -1,0 +1,149 @@
+{%- comment -%} Registro de produto da vitrine: campos da proposta; o envio ainda não está ligado ao sistema de registro {%- endcomment -%}
+{%- liquid
+  capture bc_anos
+    render 'bc-dados', campo: 'garantia_anos'
+  endcapture
+  assign bc_anos = bc_anos | strip | plus: 0
+  assign bc_id = section.id
+-%}
+<div class="section-background"></div>
+<div class="section section--page-width spacing-style" style="{% render 'spacing-padding', settings: section.settings %}">
+  <div class="bc-registro">
+    <div class="bc-registro__como">
+      {%- render 'bc-selo-garantia', id: bc_id, anos: bc_anos, class: 'bc-selo--registro' -%}
+      {%- if section.settings.titulo != blank -%}
+        <h2 class="bc-registro__titulo">{{ section.settings.titulo | escape }}</h2>
+      {%- endif -%}
+      <div class="rte bc-registro__passos">{{ section.settings.passos }}</div>
+    </div>
+
+    <form class="bc-form" id="bc-registro-{{ bc_id }}" data-anos="{{ bc_anos }}" novalidate>
+      <fieldset>
+        <legend>Seu produto</legend>
+        <div class="bc-form__campos">
+          <div class="bc-form__campo bc-form__campo--largo">
+            <label for="bc-produto-{{ bc_id }}">Produto</label>
+            <div class="bc-form__select">
+              <select id="bc-produto-{{ bc_id }}" name="produto" required>
+                <option value="">Escolha</option>
+                {%- for p in section.settings.colecao.products limit: 50 -%}
+                  <option value="{{ p.handle }}">{{ p.title | escape }}</option>
+                {%- endfor -%}
+              </select>
+              <span class="svg-wrapper" aria-hidden="true">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+            </div>
+          </div>
+          <div class="bc-form__campo">
+            <label for="bc-data-{{ bc_id }}">Data da compra</label>
+            <input type="date" id="bc-data-{{ bc_id }}" name="data" required>
+          </div>
+          <div class="bc-form__campo">
+            <label for="bc-pedido-{{ bc_id }}">Nº do pedido <span>opcional</span></label>
+            <input type="text" id="bc-pedido-{{ bc_id }}" name="pedido" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Seus dados</legend>
+        <div class="bc-form__campos">
+          <div class="bc-form__campo bc-form__campo--largo">
+            <label for="bc-nome-{{ bc_id }}">Nome completo</label>
+            <input type="text" id="bc-nome-{{ bc_id }}" name="nome" autocomplete="name" required>
+          </div>
+          <div class="bc-form__campo">
+            <label for="bc-email-{{ bc_id }}">E-mail</label>
+            <input type="email" id="bc-email-{{ bc_id }}" name="email" autocomplete="email" required>
+          </div>
+          <div class="bc-form__campo">
+            <label for="bc-cep-{{ bc_id }}">CEP</label>
+            <input type="text" id="bc-cep-{{ bc_id }}" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required>
+          </div>
+          <div class="bc-form__campo">
+            <label for="bc-bebe-{{ bc_id }}">Nome do bebê <span>opcional</span></label>
+            <input type="text" id="bc-bebe-{{ bc_id }}" name="bebe">
+          </div>
+          <div class="bc-form__campo">
+            <label for="bc-nasc-{{ bc_id }}">Nascimento ou previsão <span>opcional</span></label>
+            <input type="date" id="bc-nasc-{{ bc_id }}" name="nasc">
+          </div>
+        </div>
+      </fieldset>
+
+      <label class="bc-form__termos">
+        <input type="checkbox" name="termos" required>
+        <span>
+          Li e aceito o
+          {% if section.settings.termo != blank %}<a href="{{ section.settings.termo }}" target="_blank" rel="noopener">termo de garantia</a>{% else %}termo de garantia{% endif %}
+          e a
+          {% if shop.privacy_policy %}<a href="{{ shop.privacy_policy.url }}" target="_blank" rel="noopener">política de privacidade</a>{% else %}política de privacidade{% endif %}.
+        </span>
+      </label>
+      <p class="bc-form__erro" data-erro role="alert" hidden></p>
+      <button class="button bc-form__enviar" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        Ativar {{ bc_anos }} anos de garantia
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const f = document.getElementById('bc-registro-{{ bc_id }}');
+    if (!f) return;
+    const c = f.elements;
+    const hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    c.data.max = hoje;
+    const pre = new URLSearchParams(location.search).get('produto');
+    if (pre && [...c.produto.options].some((o) => o.value === pre)) c.produto.value = pre;
+    c.cep.addEventListener('input', () => {
+      const d = c.cep.value.replace(/\D/g, '').slice(0, 8);
+      c.cep.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+    });
+    const erro = f.querySelector('[data-erro]');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      erro.hidden = true;
+      f.querySelectorAll('[aria-invalid]').forEach((campo) => campo.removeAttribute('aria-invalid'));
+      const falha = (msg, campo) => { erro.textContent = msg; erro.hidden = false; campo.setAttribute('aria-invalid', 'true'); campo.focus(); };
+      const nome = c.nome.value.trim();
+      if (!c.produto.value) return falha('Escolha o produto que você comprou.', c.produto);
+      if (!c.data.value || c.data.value > hoje) return falha('Informe a data da compra. Ela fica na nota fiscal ou em Minhas compras.', c.data);
+      if (nome.split(/\s+/).length < 2) return falha('Escreva nome e sobrenome.', c.nome);
+      if (!/^\S+@\S+\.\S+$/.test(c.email.value.trim())) return falha('Confira o e-mail: falta o @ ou o domínio.', c.email);
+      if (c.cep.value.replace(/\D/g, '').length !== 8) return falha('O CEP tem 8 números.', c.cep);
+      if (!c.termos.checked) return falha('Para ativar a garantia, aceite o termo de garantia e a política de privacidade.', c.termos);
+      const [a, m, d] = c.data.value.split('-').map(Number);
+      const ate = new Date(a + Number(f.dataset.anos), m - 1, d).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+      const ok = document.createElement('div');
+      ok.className = 'bc-form__ok';
+      ok.tabIndex = -1;
+      const linha = (tag, texto, classe) => { const el = document.createElement(tag); el.textContent = texto; if (classe) el.className = classe; ok.append(el); };
+      linha('strong', `Tudo pronto, ${nome.split(/\s+/)[0]}!`);
+      linha('p', `${c.produto.selectedOptions[0].text}: garantia até ${ate}.`);
+      linha('p', `A confirmação chega em ${c.email.value.trim()}.`);
+      linha('p', 'Este formulário ainda não está ligado ao sistema de registro, então nada foi enviado.', 'bc-form__aviso');
+      f.replaceChildren(ok);
+      ok.focus();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Registro de produto",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "collection", "id": "colecao", "label": "Produtos que podem ser registrados" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Como funciona" },
+    { "type": "richtext", "id": "passos", "label": "Passos", "default": "<p>1. Escolha o produto e informe a data da compra.</p><p>2. Deixe seu nome e e-mail para a confirmação.</p><p>3. Pronto: sua garantia passa a valer 2 anos a partir da compra.</p>" },
+    { "type": "url", "id": "termo", "label": "Link do termo de garantia" },
+    { "type": "range", "id": "padding-block-start", "label": "Espaço em cima", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding-block-end", "label": "Espaço embaixo", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 72 }
+  ],
+  "presets": [
+    { "name": "Registro de produto" }
+  ]
+}
+{% endschema %}
