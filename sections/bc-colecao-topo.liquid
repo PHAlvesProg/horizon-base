@@ -1,0 +1,88 @@
+{%- liquid
+  assign bc_vitrine = shop.metafields.custom.vitrine_bebeconfort.value
+  assign bc_busca = false
+  if template.name == 'search'
+    assign bc_busca = true
+    assign bc_imagem = section.settings.imagem
+    assign bc_atual = 'Busca'
+  else
+    assign bc_imagem = collection.image | default: section.settings.imagem
+    assign bc_atual = collection.title
+  endif
+-%}
+{%- capture bc_titulo -%}
+  {%- if bc_busca -%}
+    {%- if search.terms != blank -%}Busca: “{{ search.terms | escape }}”{%- else -%}Busca{%- endif -%}
+  {%- else -%}
+    {{- collection.title | escape -}}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture bc_texto -%}
+  {%- if bc_busca -%}
+    {%- if search.performed and search.results_count == 0 -%}
+      <p>Nada com “{{ search.terms | escape }}”. {{ section.settings.texto_sem_resultado | escape }}</p>
+    {%- elsif search.performed -%}
+      <p>{{ section.settings.texto_busca | escape }}</p>
+    {%- endif -%}
+  {%- else -%}
+    {{- collection.description -}}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if bc_vitrine -%}
+  <div class="section section--page-width bc-topo">
+    {%- render 'bc-trilha', atual: bc_atual -%}
+    <div class="bc-banner">
+      {%- if bc_imagem != blank -%}
+        {{ bc_imagem | image_url: width: 2400 | image_tag: class: 'bc-banner__imagem', alt: '', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400', fetchpriority: 'high' }}
+      {%- endif -%}
+      <div class="bc-banner__texto">
+        <h1 class="bc-banner__titulo">{{ bc_titulo }}</h1>
+        {%- if bc_texto != blank -%}
+          <div class="bc-banner__rte rte">{{ bc_texto }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- else -%}
+  <div class="section section--page-width spacing-style" style="--padding-block-start: 24px; --padding-block-end: 8px;">
+    <h1 class="h2">{{ bc_titulo }}</h1>
+    {%- if bc_texto != blank -%}
+      <div class="rte">{{ bc_texto }}</div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Topo da coleção (vitrine)",
+  "class": "bc-topo-secao",
+  "enabled_on": {
+    "templates": ["collection", "search"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "imagem",
+      "label": "Imagem da busca e de coleções sem imagem"
+    },
+    {
+      "type": "text",
+      "id": "texto_busca",
+      "label": "Texto da busca com resultados",
+      "default": "Olha o que a gente achou pra você."
+    },
+    {
+      "type": "text",
+      "id": "texto_sem_resultado",
+      "label": "Sugestão quando a busca não acha nada",
+      "default": "Tente carrinho, cadeirinha ou travel system."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Topo da coleção (vitrine)"
+    }
+  ]
+}
+{% endschema %}

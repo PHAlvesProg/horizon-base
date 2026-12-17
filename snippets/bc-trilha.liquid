@@ -1,0 +1,10 @@
+{%- comment -%} Trilha da vitrine: render 'bc-trilha', atual: 'Carrinhos' (opcional: pai_titulo, pai_url) {%- endcomment -%}
+<nav class="bc-trilha" aria-label="Você está em">
+  <ol>
+    <li><a href="{{ routes.root_url }}">Início</a></li>
+    {%- if pai_url != blank -%}
+      <li><a href="{{ pai_url }}">{{ pai_titulo | escape }}</a></li>
+    {%- endif -%}
+    <li aria-current="page">{{ atual | escape }}</li>
+  </ol>
+</nav>

@@ -107,7 +107,8 @@
     "show_second_image_on_hover": false,
     "product_card_carousel": false,
     "palette_selected_variant_background": "{{ settings.color_palette.color1 }}",
-    "palette_selected_variant_border": "{{ settings.color_palette.color1 }}"
+    "palette_selected_variant_border": "{{ settings.color_palette.color1 }}",
+    "empty_state_collection": "todos-os-produtos-confort"
   },
   "presets": {
     "Default": {

@@ -145,3 +145,41 @@ footer > .shopify-section-group-footer-group:first-child .section::before { cont
 @media (max-width: 749px) {
   .bc-selo.bc-selo--cartao { width: 36px; }
 }
+
+/* Etapa 04: coleção e busca */
+.bc-trilha ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 16px 0; list-style: none; font-size: 13px; color: var(--bc-ink-soft); }
+.bc-trilha li + li::before { content: "›"; margin-inline-end: 6px; }
+.bc-trilha a { color: inherit; text-decoration: none; }
+.bc-trilha a:hover { color: var(--bc-deep); text-decoration: underline; }
+
+.bc-topo > .bc-banner {
+  grid-column: 1 / -1; position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: var(--full-page-grid-with-margins); align-items: end;
+  min-height: 260px; background: var(--bc-deep); color: #fff;
+}
+.bc-banner__imagem { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.bc-banner::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 60% at 88% 8%, rgba(255, 236, 150, .2) 0%, rgba(255, 236, 150, 0) 70%),
+    linear-gradient(90deg, rgba(2, 89, 87, .82) 0%, rgba(2, 89, 87, .4) 46%, rgba(2, 89, 87, 0) 72%),
+    linear-gradient(0deg, rgba(0, 150, 115, .6) 0%, rgba(0, 179, 136, 0) 50%);
+}
+.bc-banner__texto { grid-column: 2; padding-block: 40px; }
+.bc-banner__titulo { margin: 0; color: #fff; font-size: clamp(32px, 4.4vw, 52px); }
+.bc-banner__rte { max-width: 48ch; margin-top: 8px; font-size: 16px; color: rgba(255, 255, 255, .92); }
+.bc-banner__rte > :last-child { margin-bottom: 0; }
+
+/* Sem filtro de preço e de estoque; ordenação só por destaque e nome */
+.facets__item:has(> .facets__panel[id$="-filter-v-availability"]),
+.facets__item:has([data-testid="price-filter"]) { display: none !important; }
+:is(label[for^="sort-option-most-relevant-"], label[for^="sort-option-best-selling-"], label[for^="sort-option-price-"], label[for^="sort-option-created-"]),
+select option:is([value="most-relevant"], [value="best-selling"], [value^="price-"], [value^="created-"]) { display: none; }
+.facets__label { color: var(--bc-deep); }
+.facets input[type="checkbox"] { accent-color: var(--bc-verde); }
+
+@media (max-width: 749px) {
+  .bc-topo > .bc-banner { min-height: 180px; }
+  .bc-banner__texto { padding-block: 26px; }
+  .bc-banner__titulo { font-size: 30px; }
+}
