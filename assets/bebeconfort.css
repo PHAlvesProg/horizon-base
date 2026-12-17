@@ -568,3 +568,47 @@ product-card [ref='productTitleLink']:hover p { text-decoration: underline; text
 
   [id$='__bc_servicos'] .group-block:has(> .group-block-content > .icon-block) { padding: 20px; }
 }
+
+/* Etapa 13: coleção e produto */
+.facets-controls-wrapper.facets--horizontal { margin-block-end: 24px; padding-block: 18px; border-bottom: 1px solid var(--bc-linha); }
+.products-count-wrapper { font-size: 14px; color: var(--bc-ink-soft); }
+.sorting-filter .facets__summary { gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; background: var(--bc-tinta); color: var(--bc-deep); }
+.sorting-filter .facets__summary .facets__label { font-size: 14px; font-weight: 600; color: var(--bc-deep); }
+.sorting-filter .sorting-filter__options { border: 0; border-radius: 20px; box-shadow: 0 16px 40px rgba(2, 89, 87, .16); }
+.facets--vertical .facets__summary .facets__label { font-weight: 700; color: var(--bc-deep); }
+.facets .checkbox__label::before { border: 1.5px solid var(--bc-linha); border-radius: 5px; background-color: #fff; }
+.facets .checkbox:not(.checkbox--disabled):hover .checkbox__label::before { border-color: var(--bc-verde); background-color: #fff; }
+.facets .checkbox__input:checked + .checkbox__label::before,
+.facets .checkbox:not(.checkbox--disabled):hover .checkbox__input:checked + .checkbox__label::before { border-color: var(--bc-verde); background-color: var(--bc-verde); }
+.facets .checkbox:not(.checkbox--disabled) .checkbox__label-text { color: var(--bc-ink); }
+.facets .checkbox:not(.checkbox--disabled):hover .checkbox__label-text { color: var(--bc-deep); }
+.product-grid { --product-grid-gap-mobile: 18px 12px; }
+
+@media (min-width: 750px) {
+  .facets .checkbox { --checkbox-size: 18px; }
+  .product-information__grid.product-information__grid.product-information--media-left:not(.product-information__grid--half) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+.product-information__media slideshow-container { background: #fff; }
+.product-information__media slideshow-container::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--bc-linha); pointer-events: none; }
+.product-information__media .product-media img { transform: scale(.84); }
+.product-information__media .slideshow-controls__thumbnails .slideshow-control { padding: 6px; background: #fff; box-shadow: inset 0 0 0 1px var(--bc-linha); }
+.product-information__media .slideshow-controls__thumbnails .slideshow-control img { object-fit: contain; border-radius: 10px; }
+.product-information__media .slideshow-controls__thumbnails .slideshow-control:hover { box-shadow: inset 0 0 0 1px var(--bc-verde); }
+.product-information__media .slideshow-controls__thumbnails .slideshow-control[aria-selected='true'] { border: 0; box-shadow: inset 0 0 0 2px var(--bc-verde); }
+.product-information__media .slideshow-controls__thumbnails .slideshow-control[aria-selected='true']:not(:focus-visible) { outline: 0; }
+
+[id$='__bc_mais'] .text-block h2 { font-size: clamp(28px, 3.6vw, 44px); }
+[id$='__bc_mais'] .slideshow-control.slideshow-control--shape-circle { width: 44px; height: 44px; background: var(--bc-tinta); color: var(--bc-deep); box-shadow: 0 6px 16px rgba(2, 89, 87, .12); }
+[id$='__bc_mais'] .slideshow-control.slideshow-control--shape-circle:hover { background: var(--bc-piscina); }
+
+@media (max-width: 749px) {
+  .facets-block-wrapper--vertical + .facets-toggle { height: auto; margin-block-end: 18px; padding-block: 12px; border-bottom: 1px solid var(--bc-linha); }
+  .facets-toggle__wrapper { margin-inline-start: 0; }
+  .facets-toggle__button { gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--bc-linha); font-size: 14px; font-weight: 700; color: var(--bc-deep); }
+  .facets-toggle__button:hover { background: var(--bc-tinta); }
+  .product-information .product-information__media .media-gallery--carousel slideshow-container { width: auto; margin-inline: 16px; border-radius: 22px; }
+  .product-information__media .product-media img { transform: scale(.88); }
+  .bc-pdp__selo { right: 28px; }
+  .bc-pdp__confianca li { padding: 10px 4px; font-size: 11px; }
+  [id$='__bc_mais'] .text-block h2 { font-size: 26px; }
+}
