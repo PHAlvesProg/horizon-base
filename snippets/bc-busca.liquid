@@ -1,0 +1,79 @@
+{%- comment -%} Busca da vitrine: sugere os produtos da coleção numa lista abaixo do campo. Uso: render 'bc-busca', texto: '...', colecao: collection {%- endcomment -%}
+<div class="bc-busca" data-bc-busca>
+  <form class="bc-busca__form" action="{{ routes.search_url }}" method="get" role="search">
+    <div class="bc-busca__campo">
+      <label class="visually-hidden" for="bc-busca-q">{{ 'content.search_input_label' | t }}</label>
+      <input
+        class="bc-busca__entrada"
+        id="bc-busca-q"
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ texto | escape }}"
+        autocomplete="off"
+        spellcheck="false"
+        aria-controls="bc-busca-lista"
+        aria-expanded="false"
+      >
+      <input type="hidden" name="type" value="product">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="button-unstyled bc-busca__icone" type="submit" aria-label="{{ 'content.search_input_label' | t }}">
+        {%- render 'bc-icone', icone: 'search' -%}
+      </button>
+    </div>
+    <div class="bc-busca__lista" id="bc-busca-lista" data-bc-busca-lista hidden></div>
+  </form>
+  <script type="application/json" data-bc-busca-dados>
+    [
+    {%- for p in colecao.products limit: 50 -%}
+      {%- capture tipo -%}{%- render 'bc-dados', produto: p.handle, campo: 'tipo' -%}{%- endcapture -%}
+      {%- capture chamada -%}{%- render 'bc-dados', produto: p.handle, campo: 'chamada' -%}{%- endcapture -%}
+      {%- capture configuracao -%}{%- render 'bc-dados', produto: p.handle, campo: 'configuracao' -%}{%- endcapture -%}
+      {%- assign tipo = tipo | strip | default: p.type -%}
+      {%- assign foto = '' -%}
+      {%- if p.featured_image -%}{%- assign foto = p.featured_image | image_url: width: 96 -%}{%- endif -%}
+      {%- capture termos -%}{{ p.title }} {{ tipo }} {{ chamada | strip }} {{ configuracao | strip }} {{ p.collections | map: 'title' | join: ' ' }}{%- endcapture -%}
+      {"t":{{ p.title | json }},"k":{{ tipo | json }},"u":{{ p.url | json }},"i":{{ foto | json }},"h":{{ termos | strip_newlines | json }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    ]
+  </script>
+  <script>
+    (() => {
+      const raiz = document.currentScript.closest('[data-bc-busca]');
+      const form = raiz.querySelector('form'), campo = form.elements.q, lista = raiz.querySelector('[data-bc-busca-lista]');
+      const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+      const dados = JSON.parse(raiz.querySelector('[data-bc-busca-dados]').textContent).map(p => ({ ...p, h: norm(p.h) }));
+      const fechar = () => { lista.hidden = true; campo.setAttribute('aria-expanded', 'false'); };
+      const painel = on => {
+        raiz.classList.toggle('is-open', on);
+        document.querySelectorAll('[data-bc-busca-abrir]').forEach(b => b.setAttribute('aria-expanded', String(on)));
+        if (on) campo.focus(); else fechar();
+      };
+      campo.addEventListener('input', () => {
+        const q = campo.value.trim(), n = norm(q);
+        if (!q) return fechar();
+        const achados = dados.filter(p => p.h.includes(n));
+        lista.innerHTML = achados.length
+          ? achados.map(p => `<a href="${esc(p.u)}">${p.i ? `<img src="${esc(p.i)}" alt="" width="44" height="44" loading="lazy">` : ''}<span><b>${esc(p.t)}</b><small>${esc(p.k)}</small></span></a>`).join('')
+          : `<p class="bc-busca__vazio">Nada com “${esc(q)}”. Tente carrinho, cadeirinha ou travel system.</p>`;
+        lista.hidden = false;
+        campo.setAttribute('aria-expanded', 'true');
+      });
+      form.addEventListener('submit', e => { if (!campo.value.trim()) e.preventDefault(); });
+      form.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { fechar(); campo.focus(); return; }
+        const links = [...lista.querySelectorAll('a')];
+        if (!['ArrowDown', 'ArrowUp'].includes(e.key) || lista.hidden || !links.length) return;
+        e.preventDefault();
+        const i = links.indexOf(document.activeElement);
+        (e.key === 'ArrowDown' ? links[i + 1] || links[0] : links[i - 1] || campo).focus();
+      });
+      document.addEventListener('click', e => {
+        if (e.target.closest('[data-bc-busca-abrir]')) return painel(!raiz.classList.contains('is-open'));
+        if (e.target.closest('header-drawer')) return painel(false);
+        if (!raiz.contains(e.target)) fechar();
+      });
+    })();
+  </script>
+</div>

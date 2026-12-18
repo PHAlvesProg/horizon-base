@@ -844,3 +844,25 @@ body:has(.bc-barra.is-on) .bc-chat-botao { bottom: calc(86px + env(safe-area-ins
   .bc-faixa-garantia { grid-template-columns: 62px minmax(0, 1fr); column-gap: 14px; }
   .bc-faixa-garantia .bc-selo { width: 62px; }
 }
+
+/* Etapa 19: busca do protótipo */
+.bc-busca { position: relative; }
+.bc-busca__form { position: relative; inline-size: min(100%, 560px); }
+.bc-busca__campo { inline-size: 100%; gap: 0; cursor: auto; }
+.bc-busca__campo:focus-within { background: #fff; box-shadow: inset 0 0 0 2px var(--bc-verde); }
+.bc-busca .bc-busca__entrada { flex: 1; min-inline-size: 0; block-size: 46px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: 0; font: inherit; font-size: 16px; color: var(--bc-deep); }
+.bc-busca__entrada::placeholder { color: #4e8a85; opacity: 1; }
+.bc-busca .bc-busca__entrada::-webkit-search-cancel-button { appearance: auto; margin-inline: 0 8px; cursor: pointer; }
+.bc-busca__icone { cursor: pointer; }
+.bc-busca__lista { position: absolute; inset-inline: 0; inset-block-start: calc(100% + 8px); z-index: 60; padding: 8px; border-radius: 22px; background: #fff; box-shadow: 0 24px 60px rgba(2, 89, 87, .18); text-align: start; }
+.bc-busca__lista[hidden] { display: none; }
+.bc-busca__lista a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; color: var(--bc-deep); text-decoration: none; }
+.bc-busca__lista a:is(:hover, :focus-visible) { background: var(--bc-tinta); outline: 0; }
+.bc-busca__lista img { flex: none; inline-size: 44px; block-size: 44px; object-fit: contain; }
+.bc-busca__lista span { font-size: 16px; line-height: 1.55; }
+.bc-busca__lista b { display: block; font-size: 14px; font-weight: 700; color: var(--bc-deep); }
+.bc-busca__lista small { font-size: 12px; color: var(--bc-ink-soft); }
+.bc-busca__vazio { margin: 0; padding: 12px; font-size: 14px; color: var(--bc-ink-soft); }
+#header-component[data-menu-style='drawer'] .bc-busca.is-open { display: block; position: absolute; inset: 100% 0 auto; z-index: 60; padding: 10px var(--page-margin) 14px; background: #fff; box-shadow: 0 14px 24px rgba(2, 89, 87, .12); }
+#header-component[data-menu-style='drawer'] .bc-busca.is-open .bc-busca__form { position: static; inline-size: 100%; }
+#header-component[data-menu-style='drawer'] .bc-busca.is-open .bc-busca__lista { inset-inline: var(--page-margin); }

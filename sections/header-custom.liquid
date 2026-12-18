@@ -11,19 +11,14 @@
     :root { --bc-elefantes: url("{{ 'bebeconfort-elephants.svg' | file_url }}"); }
   {% endstyle %}
   {%- capture bc_busca -%}
-    <search-button class="bc-busca">
-      <button
-        type="button"
-        class="button-unstyled bc-busca__campo"
-        on:click="#search-modal/showDialog"
-        aria-haspopup="dialog"
-        aria-keyshortcuts="Control+K Meta+K"
-        aria-label="{{ 'content.search_input_label' | t }}"
-      >
-        <span class="bc-busca__texto">{{ section.settings.bc_busca_texto }}</span>
-        <span class="svg-wrapper bc-busca__icone" aria-hidden="true">{% render 'bc-icone', icone: 'search' %}</span>
+    {%- render 'bc-busca', texto: section.settings.bc_busca_texto, colecao: section.settings.bc_busca_colecao -%}
+  {%- endcapture -%}
+  {%- capture bc_busca_abrir -%}
+    <div class="search-action search-action--hidden-on-menu">
+      <button type="button" class="button-unstyled header-actions__action" aria-controls="bc-busca-q" aria-expanded="false" aria-label="{{ 'content.search_input_label' | t }}" data-bc-busca-abrir>
+        <span class="svg-wrapper" aria-hidden="true">{% render 'bc-icone', icone: 'search' %}</span>
       </button>
-    </search-button>
+    </div>
   {%- endcapture -%}
   {%- capture bc_onde_comprar -%}
     <a class="button bc-onde-comprar" href="{{ shop.metafields.custom.loja_oficial_url.value }}" target="_blank" rel="noopener">
@@ -198,7 +193,11 @@
   if section.settings.search_row == 'bottom' or search_style != 'none' and skip_drawer_search == false
     # Mobile search duplicate for when search is not in the right order for mobile layout
     capture drawer_search
-      render 'search', class: 'search-action--hidden-on-menu', style: search_style, display_style: section.settings.actions_display_style
+      if bc_vitrine
+        echo bc_busca_abrir
+      else
+        render 'search', class: 'search-action--hidden-on-menu', style: search_style, display_style: section.settings.actions_display_style
+      endif
     endcapture
   endif
 
@@ -1891,6 +1890,12 @@
       "id": "bc_busca_texto",
       "label": "Texto da barra de busca",
       "default": "Busque carrinho, cadeirinha, travel system"
+    },
+    {
+      "type": "collection",
+      "id": "bc_busca_colecao",
+      "label": "Produtos da busca",
+      "info": "A busca do cabeçalho sugere só os produtos desta coleção"
     },
     {
       "type": "url",
