@@ -51,7 +51,7 @@
             "custom_width_mobile": 100,
             "height": "fit",
             "details_position": "flex-start",
-            "gap": 22,
+            "gap": 18,
             "sticky_details_desktop": false,
             "background_media": "none",
             "video_position": "cover",
@@ -60,7 +60,7 @@
             "border_width": 1,
             "border_opacity": 100,
             "border_radius": 0,
-            "padding-block-start": 8,
+            "padding-block-start": 0,
             "padding-block-end": 24,
             "padding-inline-start": 0,
             "padding-inline-end": 0
@@ -328,7 +328,7 @@
       "settings": {
         "custom_liquid": "{% render 'bc-produto', produto: product, parte: 'trilha' %}",
         "section_width": "page-width",
-        "padding-block-start": 8,
+        "padding-block-start": 0,
         "padding-block-end": 0
       }
     },

@@ -3,7 +3,7 @@
   if shop.metafields.custom.vitrine_bebeconfort.value
     assign chave = produto | default: '_loja'
     if produto == 'travel-system-azur-duo' or produto == 'travel-system-azur-trio'
-      unless campo == 'nome' or campo == 'tipo' or campo == 'configuracao' or campo == 'na_caixa' or campo == 'comprar'
+      unless campo == 'nome' or campo == 'configuracao' or campo == 'na_caixa' or campo == 'comprar'
         assign chave = 'azur'
       endunless
     endif

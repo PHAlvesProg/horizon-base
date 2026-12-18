@@ -211,7 +211,7 @@
             {%- assign docs = dados | split: '||' -%}
             {%- for doc in docs -%}
               {%- assign c = doc | split: '::' -%}
-              {%- assign marca = '|' | append: c[0] | append: '|' -%}
+              {%- assign marca = '|' | append: c[0] | append: '::' | append: c[1] | append: '|' -%}
               {%- if titulos contains marca -%}{%- continue -%}{%- endif -%}
               {%- assign titulos = titulos | append: marca -%}
               <div class="bc-doc">

@@ -37,10 +37,18 @@
         <div class="bc-pdp__opcao">
           <p class="bc-pdp__rotulo">Configuração</p>
           <div class="bc-pdp__chips">
+            {%- capture base -%}{%- render 'bc-dados', produto: lista[0], campo: 'nome' -%}{%- endcapture -%}
+            {%- assign base = base | strip | append: ' ' -%}
             {%- for item in lista -%}
               {%- assign alvo = all_products[item] -%}
               {%- if alvo.id -%}
-                {%- capture rotulo -%}{%- render 'bc-dados', produto: item, campo: 'configuracao' -%}{%- endcapture -%}
+                {%- comment -%} Rótulos do protótipo: base pela configuração, demais pelo nome {%- endcomment -%}
+                {%- if forloop.first -%}
+                  {%- capture rotulo -%}{%- render 'bc-dados', produto: item, campo: 'configuracao' -%}{%- endcapture -%}
+                {%- else -%}
+                  {%- capture rotulo -%}{%- render 'bc-dados', produto: item, campo: 'nome' -%}{%- endcapture -%}
+                  {%- assign rotulo = rotulo | strip | remove_first: base -%}
+                {%- endif -%}
                 <a href="{{ alvo.url }}"{% if item == h %} aria-current="page"{% endif %}>{{ rotulo | strip | default: alvo.title | escape }}</a>
               {%- endif -%}
             {%- endfor -%}
