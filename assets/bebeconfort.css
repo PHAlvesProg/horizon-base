@@ -696,9 +696,6 @@ product-card [ref='productTitleLink']:hover p { text-decoration: underline; text
   .header .menu-list__link-title::after { left: 16px; right: 16px; }
 }
 
-.bc-chat-botao { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--bc-deep); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 14px 34px rgba(2, 89, 87, .3); }
-.bc-chat-botao svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-
 [id$='__bc_assinatura'] { --bc-rodape-topo: clamp(48px, 6vw, 80px); }
 .bc-assinatura__arte { top: calc(var(--bc-rodape-topo) + (100% - var(--bc-rodape-topo)) * .46); height: calc((100% - var(--bc-rodape-topo)) * .96); }
 [id$='__bc_assinatura'] .text-block[style*='--font-accent--family'] > * { line-height: 1; }
@@ -715,10 +712,6 @@ product-card [ref='productTitleLink']:hover p { text-decoration: underline; text
   .bc-servico__lado { display: none; }
   [id$='__footer'] .footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   [id$='__footer'] .footer-content > :first-child { grid-column: 1 / -1; }
-}
-@media (max-width: 560px) {
-  .bc-chat-botao { width: 52px; padding: 0; justify-content: center; }
-  .bc-chat-botao span { display: none; }
 }
 
 /* Etapa 17: ícones do protótipo */
@@ -802,8 +795,6 @@ product-card [ref='productTitleLink']:hover p { text-decoration: underline; text
 .sorting-filter .facets__summary .icon-caret { margin-inline-start: -36px; width: 28px; }
 
 .media-gallery slideshow-arrows { display: none; }
-.bc-chat-botao { transition: bottom .25s var(--bc-ease); }
-body:has(.bc-barra.is-on) .bc-chat-botao { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
 
 [id$='__bc_registro'] .bc-form__enviar { width: 100%; }
 .bc-form__termos input[type='checkbox'] { appearance: auto; -webkit-appearance: checkbox; }
@@ -866,3 +857,11 @@ body:has(.bc-barra.is-on) .bc-chat-botao { bottom: calc(86px + env(safe-area-ins
 #header-component[data-menu-style='drawer'] .bc-busca.is-open { display: block; position: absolute; inset: 100% 0 auto; z-index: 60; padding: 10px var(--page-margin) 14px; background: #fff; box-shadow: 0 14px 24px rgba(2, 89, 87, .12); }
 #header-component[data-menu-style='drawer'] .bc-busca.is-open .bc-busca__form { position: static; inline-size: 100%; }
 #header-component[data-menu-style='drawer'] .bc-busca.is-open .bc-busca__lista { inset-inline: var(--page-margin); }
+
+/* Etapa 20: trilhos dentro da largura da página */
+:is([id$='__bc_produtos'], [id$='__bc_mais']) .resource-list__carousel slideshow-slides { clip-path: inset(0 var(--util-page-margin-offset)); }
+:is([id$='__bc_produtos'], [id$='__bc_mais']) .resource-list__carousel .resource-list__slide { --slide-width: 260px; }
+@media (max-width: 749px) {
+  :is([id$='__bc_produtos'], [id$='__bc_mais']) .resource-list__carousel { --resource-list-column-gap: 12px; }
+  :is([id$='__bc_produtos'], [id$='__bc_mais']) .resource-list__carousel .resource-list__slide { --slide-width: 62%; }
+}

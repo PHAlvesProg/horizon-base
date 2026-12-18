@@ -126,7 +126,6 @@
         "text_color_bottom": "{{ settings.color_palette.color1 }}",
         "actions_display_style": "icon",
         "bc_busca_texto": "Busque carrinho, cadeirinha, travel system",
-        "bc_chat_link": "/pages/fale-com-a-gente#contato",
         "bc_busca_colecao": "todos-os-produtos-confort"
       }
     }

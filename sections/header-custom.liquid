@@ -26,12 +26,6 @@
       <span class="bc-onde-comprar__texto">Onde comprar</span>
     </a>
   {%- endcapture -%}
-  {%- if section.settings.bc_chat_link != blank -%}
-    <a class="bc-chat-botao" href="{{ section.settings.bc_chat_link }}"{% if section.settings.bc_chat_link contains '://' %} target="_blank" rel="noopener"{% endif %} aria-label="Abrir o chat com a Bebeconfort">
-      {% render 'bc-icone', icone: 'message' %}
-      <span>Chat</span>
-    </a>
-  {%- endif -%}
 {%- endif -%}
 {% liquid
   assign order = 'logo,menu,localization,search,drawer_search,actions'
@@ -1896,12 +1890,6 @@
       "id": "bc_busca_colecao",
       "label": "Produtos da busca",
       "info": "A busca do cabeçalho sugere só os produtos desta coleção"
-    },
-    {
-      "type": "url",
-      "id": "bc_chat_link",
-      "label": "Link do botão de chat",
-      "info": "Sem link, o botão não aparece"
     }
   ],
   "presets": []
