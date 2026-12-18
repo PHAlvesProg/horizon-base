@@ -30,7 +30,7 @@
         "parte": "duvidas",
         "titulo": "Dúvidas frequentes",
         "texto": "Escolha um assunto ou um produto.",
-        "mais_texto": "Não achou sua dúvida? Chame o nosso time no chat ou pelo formulário.",
+        "mais_texto": "<b>Não achou sua dúvida?</b> Chame o nosso time no chat ou pelo formulário.",
         "padding-block-start": 64,
         "padding-block-end": 48
       }

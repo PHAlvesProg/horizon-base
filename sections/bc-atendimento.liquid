@@ -121,7 +121,7 @@
           {%- if section.settings.mais_texto != blank -%}
             <div class="bc-duvidas__mais">
               {% render 'bc-icone', icone: 'message' %}
-              <span>{{ section.settings.mais_texto | escape }}</span>
+              <span>{{ section.settings.mais_texto }}</span>
               <a href="#contato">Fale com a gente {% render 'bc-icone', icone: 'arrow-right', class: 'bc-icone--sm' %}</a>
             </div>
           {%- endif -%}
@@ -376,7 +376,7 @@
     { "type": "text", "id": "titulo", "label": "Título", "default": "Como podemos ajudar?" },
     { "type": "textarea", "id": "texto", "label": "Texto" },
     { "type": "text", "id": "busca", "label": "Exemplo na busca", "default": "Ex.: como fecho o carrinho?", "visible_if": "{{ section.settings.parte == 'topo' }}" },
-    { "type": "text", "id": "mais_texto", "label": "Texto depois das dúvidas", "default": "Não achou sua dúvida? Chame o nosso time no chat ou pelo formulário.", "visible_if": "{{ section.settings.parte == 'duvidas' }}" },
+    { "type": "inline_richtext", "id": "mais_texto", "label": "Texto depois das dúvidas", "default": "<b>Não achou sua dúvida?</b> Chame o nosso time no chat ou pelo formulário.", "visible_if": "{{ section.settings.parte == 'duvidas' }}" },
     { "type": "collection", "id": "colecao", "label": "Produtos do formulário", "visible_if": "{{ section.settings.parte == 'contato' }}" },
     { "type": "text", "id": "placeholder", "label": "Exemplo na mensagem", "default": "Conta o que aconteceu. Se for sobre garantia, a gente pede a foto na resposta.", "visible_if": "{{ section.settings.parte == 'contato' }}" },
     { "type": "text", "id": "prazo", "label": "Prazo de resposta", "default": "A gente responde por e-mail em até 1 dia útil.", "visible_if": "{{ section.settings.parte == 'contato' }}" },
