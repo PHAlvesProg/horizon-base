@@ -438,6 +438,22 @@
       const isTouchDevice = 'ontouchstart' in window && navigator.maxTouchPoints > 0;
       headerComponent.dataset.menuStyle = isTouchDevice ? 'drawer' : 'menu';
     })();
+    {%- if bc_vitrine %}
+    // Vitrine: cabeçalho de celular pela largura (até 900, como o protótipo), não pelo toque
+    (function bcMenuPorLargura() {
+      const header = document.currentScript?.parentElement;
+      if (!header) return;
+      const estreito = matchMedia('(max-width: 900px)');
+      const aplicar = () => {
+        const cheio = header.querySelector('overflow-list')?.hasAttribute('minimum-reached');
+        const estilo = estreito.matches || cheio ? 'drawer' : 'menu';
+        if (header.dataset.menuStyle !== estilo) header.dataset.menuStyle = estilo;
+      };
+      aplicar();
+      new MutationObserver(aplicar).observe(header, { attributes: true, attributeFilter: ['data-menu-style'] });
+      estreito.addEventListener('change', aplicar);
+    })();
+    {%- endif %}
   </script>
   <div class="header__underlay header__underlay-closed"></div>
   <div

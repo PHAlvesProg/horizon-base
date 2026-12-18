@@ -939,3 +939,26 @@ product-card .card-gallery .product-media-container .product-media__image { obje
   #header-component[data-menu-style='menu'] .menu-drawer__menu-item--mainlist { min-height: 56px; padding: 14px 4px; font-family: var(--font-heading--family); font-size: 18px; font-weight: 600; line-height: 28px; color: var(--bc-deep); animation: none; }
   .header-section:has(#header-component[data-menu-style='menu'] .menu-open) { margin-bottom: calc(var(--bc-menu-itens) * 60px + 12px); }
 }
+
+/* Etapa 24: cabeçalho de celular também no tablet (até 900) */
+@media (min-width: 750px) and (max-width: 900px) {
+  .bc-logo__elefantes { width: 38px; }
+  .bc-logo__palavra { font-size: 20px; }
+  #header-component[data-menu-style='drawer'] .header__row--top .header__columns { grid-template-columns: minmax(0, 1fr) 46px 46px; grid-template-areas: 'center rightA rightB'; column-gap: 8px; }
+  #header-component[data-menu-style='drawer'] .header__drawer { grid-area: rightB; }
+  #header-component[data-menu-style='drawer'] .header-logo { justify-self: start; }
+  #header-component[data-menu-style='drawer'] .bc-onde-comprar { display: none; }
+  #header-component[data-menu-style='drawer'] :is(.header__icon--menu, .search-action .header-actions__action) { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: var(--bc-tinta); color: var(--bc-deep); }
+  #header-component[data-menu-style='drawer'] .menu-drawer { position: absolute; top: 100%; inset-inline: 0; width: auto; max-width: none; height: auto; padding: 8px var(--page-margin); border: 0; border-top: 1px solid var(--bc-linha); box-shadow: 0 1px 0 var(--bc-linha); background: #fff; transform: none; transition: none; overflow: visible; }
+  #header-component[data-menu-style='drawer'] :is(.menu-drawer__close-button, .menu-drawer__backdrop, .menu-drawer__utility-links, details.menu-open .header-drawer-icon--close) { display: none; }
+  #header-component[data-menu-style='drawer'] details.menu-open .header__icon--menu .header-drawer-icon--open { display: flex; }
+  #header-component[data-menu-style='drawer'] .menu-drawer__menu { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; }
+  #header-component[data-menu-style='drawer'] .menu-drawer__menu > li { min-height: 0; margin: 0; }
+  #header-component[data-menu-style='drawer'] .menu-drawer__menu-item--mainlist { min-height: 56px; padding: 14px 4px; font-family: var(--font-heading--family); font-size: 18px; font-weight: 600; line-height: 28px; color: var(--bc-deep); animation: none; }
+  .header-section { --bc-menu-itens: 3; }
+  .header-section:not(:has(.menu-drawer__menu > li:nth-child(3))) { --bc-menu-itens: 2; }
+  .header-section:has(.menu-drawer__menu > li:nth-child(4)) { --bc-menu-itens: 4; }
+  .header-section:has(.menu-drawer__menu > li:nth-child(5)) { --bc-menu-itens: 5; }
+  .header-section:has(#header-component[data-menu-style='drawer'] .menu-open) { margin-bottom: calc(var(--bc-menu-itens) * 60px + 12px); }
+  html[scroll-lock]:has(#header-component .menu-drawer-container[open]) { overflow: visible; }
+}
