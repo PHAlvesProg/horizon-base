@@ -914,3 +914,7 @@ product-card .card-gallery > * { --gallery-aspect-ratio: 1 / 1.05; }
   .product-information__media .slideshow-controls__thumbnails { justify-content: flex-start; gap: 8px; width: auto; margin: 12px var(--page-margin) 0; padding: 0; overflow-x: auto; }
   .product-information__media .slideshow-controls__thumbnails .slideshow-control { flex: none; width: 64px; height: 64px; }
 }
+
+/* Etapa 22: fotos inteiras nos cartões de produto */
+:is([id$='__bc_produtos'], [id$='__bc_mais']) .resource-list__carousel product-card slideshow-slides { clip-path: none; }
+product-card .card-gallery .product-media-container .product-media__image { object-fit: contain; }
