@@ -625,3 +625,46 @@ product-card [ref='productTitleLink']:hover p { text-decoration: underline; text
   .bc-doc > :first-child { grid-row: span 2; }
   .bc-doc > :nth-child(3) { grid-column: 2; justify-self: start; }
 }
+
+/* Etapa 15: largura, espaçamento e títulos */
+:root {
+  --narrow-page-width: 77.5rem;
+  --font-size--h1: clamp(32px, 4.6vw, 56px);
+  --font-size--h2: clamp(28px, 3.6vw, 44px);
+  --font-paragraph--weight: var(--font-body--weight);
+  --bc-espaco-topo: clamp(40px, 6vw, 72px);
+}
+.page-width-narrow { --page-margin: max(clamp(16px, 3.4vw, 40px), var(--safe-area-inset-left, 0px), var(--safe-area-inset-right, 0px)); }
+
+/* ritmo das seções do protótipo: 96 no desktop, 7vw no tablet, 44 no celular */
+:is([id$='__bc_produtos'], [id$='__bc_marca'], [id$='__bc_categorias'], [id$='__bc_garantia'], [id$='__bc_servicos'], [id$='__bc_instagram'], [id$='__bc_historia'], [id$='__bc_registro'], [id$='__bc_duvidas'], [id$='__bc_contato'], [id$='__bc_mais'])
+  :is(.section.spacing-style, .section > :is(.bc-faixa-garantia, .bc-instagram), .section > .custom-section-content > .spacing-style) { padding-block: var(--bc-espaco-secao); }
+:is([id$='__bc_valores'], [id$='__bc_manuais'])
+  :is(.section.spacing-style, .section > :is(.bc-faixa-garantia, .bc-instagram), .section > .custom-section-content > .spacing-style) { padding-block: 0 var(--bc-espaco-secao); }
+:is([id$='__bc_faixa'], [id$='__bc_topo']:has(.bc-ajuda-topo))
+  :is(.section.spacing-style, .section > .custom-section-content > .spacing-style) { padding-block: var(--bc-espaco-topo); }
+[id$='__bc_banner'] :is(.hero, .hero__container) { min-height: 420px; }
+[id$='__bc_banner'] .hero__container { padding-block: 40px; }
+[id$='__bc_estilo'] .section.spacing-style { padding-block: 10px 0; }
+[id$='__bc_assinatura'] .section > .custom-section-content > .spacing-style { padding-block: clamp(48px, 6vw, 80px) clamp(36px, 5vw, 64px); }
+
+[id$='__bc_historia'] { --font-h2--size: clamp(30px, 4.4vw, 54px); }
+[id$='__bc_destaques'] .slide__content .text-block[style*='--font-accent--family'] > * { font-size: clamp(26px, 2.6vw, 34px); }
+[id$='__bc_marca'] .text-block[style*='--font-accent--family'] > * { font-size: clamp(21px, 3.1vw, 38px); }
+[id$='__bc_assinatura'] .text-block[style*='--font-accent--family'] > * { font-size: clamp(24px, 2.6vw, 32px); }
+[id$='__bc_assinatura'] .text-block[style*='--font-heading--family'] > * { font-size: clamp(32px, 5vw, 60px); }
+[id$='__footer'], [id$='__utilities'] { --font-paragraph--size: 14px; font-size: 14px; }
+[id$='__bc_servicos'] .group-block:has(> .group-block-content > .icon-block) { --font-paragraph--size: 15px; font-size: 15px; }
+[id$='__bc_historia'] .text-block[style*='--font-body--family'] > *, .bc-ajuda-topo__texto { font-size: 17px; }
+
+@media (max-width: 760px) {
+  :root { --bc-espaco-secao: 44px; --font-size--h2: 26px; }
+  :is([id$='__bc_manuais'], [id$='__bc_contato']) .bc-atendimento__titulo { font-size: 26px; }
+  [id$='__bc_banner'] { --font-h1--size: 30px; }
+  [id$='__bc_banner'] .hero__container { padding-block: 26px; }
+  [id$='__bc_marca'] rte-formatter p { font-size: 17px; }
+}
+@media (max-width: 520px) {
+  .bc-faixa-garantia .bc-faixa__titulo { font-size: 24px; }
+  .bc-faixa-garantia .bc-faixa__rte { font-size: 15px; }
+}
