@@ -197,7 +197,7 @@
                 "font": "var(--font-heading--family)",
                 "font_size": "1.25rem",
                 "line_height": "tight",
-                "letter_spacing": "normal",
+                "letter_spacing": "tight",
                 "case": "none",
                 "wrap": "pretty",
                 "text_color": "#ffffff"
@@ -256,7 +256,7 @@
                 "font": "var(--font-heading--family)",
                 "font_size": "1.25rem",
                 "line_height": "tight",
-                "letter_spacing": "normal",
+                "letter_spacing": "tight",
                 "case": "none",
                 "wrap": "pretty",
                 "text_color": "#ffffff"
@@ -315,7 +315,7 @@
                 "font": "var(--font-heading--family)",
                 "font_size": "1.25rem",
                 "line_height": "tight",
-                "letter_spacing": "normal",
+                "letter_spacing": "tight",
                 "case": "none",
                 "wrap": "pretty",
                 "text_color": "{{ settings.color_palette.color1 }}"
@@ -374,7 +374,7 @@
                 "font": "var(--font-heading--family)",
                 "font_size": "1.25rem",
                 "line_height": "tight",
-                "letter_spacing": "normal",
+                "letter_spacing": "tight",
                 "case": "none",
                 "wrap": "pretty",
                 "text_color": "{{ settings.color_palette.color1 }}"

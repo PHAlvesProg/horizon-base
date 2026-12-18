@@ -49,7 +49,7 @@
             "font": "var(--font-heading--family)",
             "font_size": "3.5rem",
             "line_height": "tight",
-            "letter_spacing": "normal",
+            "letter_spacing": "tight",
             "case": "none",
             "wrap": "balance"
           },
@@ -66,7 +66,7 @@
         "content_direction": "column",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 8,
+        "gap": 10,
         "section_width": "page-width",
         "background_color": "{{ settings.color_palette.color1 }}",
         "padding-block-start": 64,
@@ -124,7 +124,7 @@
             "menu": "footer-1-confort",
             "heading": "A Bebeconfort",
             "menu_spacing": 8,
-            "show_as_accordion": true,
+            "show_as_accordion": false,
             "accordion_icon": "plus",
             "accordion_dividers": false,
             "heading_preset": "h5",
@@ -142,7 +142,7 @@
             "menu": "footer_2-confort",
             "heading": "Produtos",
             "menu_spacing": 8,
-            "show_as_accordion": true,
+            "show_as_accordion": false,
             "accordion_icon": "plus",
             "accordion_dividers": false,
             "heading_preset": "h5",
@@ -160,7 +160,7 @@
             "menu": "footer_3-confort",
             "heading": "Fale com a gente",
             "menu_spacing": 8,
-            "show_as_accordion": true,
+            "show_as_accordion": false,
             "accordion_icon": "plus",
             "accordion_dividers": false,
             "heading_preset": "h5",
@@ -172,22 +172,49 @@
           },
           "blocks": {}
         },
-        "text_bc_legal": {
-          "type": "text",
+        "group_bc_base": {
+          "type": "group",
           "settings": {
-            "text": "<p>Indústria: <strong>Companhia Dorel Brasil Produtos Infantis</strong> - CNPJ: 10.659.948/0001-07<br>AV DOUTOR NILO PECANHA, 1516 - Parque dos Rodoviarios, Campos dos Goytacazes, RJ - 28030-035</p>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "custom",
-            "font": "var(--font-body--family)",
-            "font_size": "0.75rem",
-            "line_height": "tight",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "balance"
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-start",
+            "gap": 8,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "padding-block-start": 18,
+            "padding-block-end": 28
           },
-          "blocks": {}
+          "blocks": {
+            "text_bc_legal": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Indústria: <strong>Companhia Dorel Brasil Produtos Infantis</strong> - CNPJ: 10.659.948/0001-07<br>AV DOUTOR NILO PECANHA, 1516 - Parque dos Rodoviarios, Campos dos Goytacazes, RJ - 28030-035</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.75rem",
+                "line_height": "tight",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance"
+              },
+              "blocks": {}
+            },
+            "custom_liquid_bc_copyright": {
+              "type": "custom-liquid",
+              "settings": {
+                "custom_liquid": "<p class=\"bc-copyright\">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>"
+              }
+            }
+          },
+          "block_order": [
+            "text_bc_legal",
+            "custom_liquid_bc_copyright"
+          ]
         }
       },
       "block_order": [
@@ -195,15 +222,15 @@
         "menu_bc_marca",
         "menu_bc_produtos",
         "menu_bc_atendimento",
-        "text_bc_legal"
+        "group_bc_base"
       ],
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",
-        "gap": 40,
+        "gap": 28,
         "background_color": "{{ settings.color_palette.color1 }}",
         "padding-block-start": 32,
-        "padding-block-end": 32
+        "padding-block-end": 0
       }
     },
     "utilities": {
@@ -236,7 +263,8 @@
         "divider_thickness": 1,
         "padding-block-start": 18,
         "padding-block-end": 28
-      }
+      },
+      "disabled": true
     }
   },
   "order": [

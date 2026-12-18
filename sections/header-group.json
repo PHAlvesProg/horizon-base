@@ -11,66 +11,55 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
-    "header_announcements_9jGBFp": {
-      "type": "header-announcements",
+    "bc_servico": {
+      "type": "bc-barra-servico",
       "blocks": {
-        "announcement_bc_loja": {
-          "type": "_announcement",
+        "mensagem_loja": {
+          "type": "mensagem",
           "settings": {
-            "text": "Leve o seu pela nossa loja oficial no Mercado Livre",
-            "link": "",
-            "font": "var(--font-body--family)",
-            "font_size": "0.875rem",
-            "weight": "600",
-            "letter_spacing": "normal",
-            "case": "none",
-            "text_color": "#ffffff"
-          },
-          "blocks": {}
+            "texto": "Leve o seu pela nossa loja oficial no Mercado Livre",
+            "link": ""
+          }
         },
-        "announcement_bc_garantia": {
-          "type": "_announcement",
+        "mensagem_garantia": {
+          "type": "mensagem",
           "settings": {
-            "text": "2 anos de garantia com registro grátis",
-            "link": "",
-            "font": "var(--font-body--family)",
-            "font_size": "0.875rem",
-            "weight": "600",
-            "letter_spacing": "normal",
-            "case": "none",
-            "text_color": "#ffffff"
-          },
-          "blocks": {}
+            "texto": "2 anos de garantia com registro grátis",
+            "link": ""
+          }
         },
-        "announcement_bc_chat": {
-          "type": "_announcement",
+        "mensagem_chat": {
+          "type": "mensagem",
           "settings": {
-            "text": "Ficou com dúvida? Chama a gente no chat",
-            "link": "",
-            "font": "var(--font-body--family)",
-            "font_size": "0.875rem",
-            "weight": "600",
-            "letter_spacing": "normal",
-            "case": "none",
-            "text_color": "#ffffff"
-          },
-          "blocks": {}
+            "texto": "Ficou com dúvida? Chama a gente no chat",
+            "link": ""
+          }
+        },
+        "atalho_registro": {
+          "type": "atalho",
+          "settings": {
+            "texto": "Registre seu produto",
+            "link": "/pages/registre-seu-produto"
+          }
+        },
+        "atalho_manuais": {
+          "type": "atalho",
+          "settings": {
+            "texto": "Manuais",
+            "link": "/pages/fale-com-a-gente#manuais"
+          }
         }
       },
       "block_order": [
-        "announcement_bc_loja",
-        "announcement_bc_garantia",
-        "announcement_bc_chat"
+        "mensagem_loja",
+        "mensagem_garantia",
+        "mensagem_chat",
+        "atalho_registro",
+        "atalho_manuais"
       ],
-      "name": "t:names.announcement_bar",
       "settings": {
-        "speed": 5,
-        "section_width": "page-width",
-        "divider_width": 0,
-        "padding-block-start": 10,
-        "padding-block-end": 10,
-        "divider_color": "{{ settings.color_palette.color3 }}",
-        "background_color": "{{ settings.color_palette.color4 }}"
+        "social_texto": "Saiba mais sobre a marca",
+        "social_link": "https://www.instagram.com/bebeconfort_eu/"
       }
     },
     "header_section": {
@@ -125,7 +114,7 @@
         "section_height": "standard",
         "enable_sticky_header": "always",
         "divider_width": 1,
-        "divider_size": "page-width",
+        "divider_size": "full-width",
         "border_width": 1,
         "enable_transparent_header_home": false,
         "enable_transparent_header_product": false,
@@ -136,12 +125,13 @@
         "background_color_bottom": "{{ settings.color_palette.background }}",
         "text_color_bottom": "{{ settings.color_palette.color1 }}",
         "actions_display_style": "icon",
-        "bc_busca_texto": "Busque carrinho, cadeirinha, travel system"
+        "bc_busca_texto": "Busque carrinho, cadeirinha, travel system",
+        "bc_chat_link": "/pages/fale-com-a-gente#contato"
       }
     }
   },
   "order": [
-    "header_announcements_9jGBFp",
+    "bc_servico",
     "header_section"
   ]
 }

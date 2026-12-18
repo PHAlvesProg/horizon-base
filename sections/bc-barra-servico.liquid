@@ -1,0 +1,78 @@
+<div class="section section--page-width">
+  <div class="bc-servico__faixa">
+    <div class="bc-servico__lado">
+      {%- if section.settings.social_texto != blank -%}
+        <a href="{{ section.settings.social_link }}" target="_blank" rel="noopener">
+          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{% render 'icon', icon: 'instagram' %}</svg>
+          {{- section.settings.social_texto | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+    <div class="bc-servico__mensagens" aria-live="off">
+      {%- assign bc_primeira = true -%}
+      {%- for bloco in section.blocks -%}
+        {%- if bloco.type == 'mensagem' -%}
+          <span class="bc-servico__mensagem{% if bc_primeira %} is-on{% endif %}" {{ bloco.shopify_attributes }}>
+            {%- if bloco.settings.link != blank -%}
+              <a href="{{ bloco.settings.link }}">{{ bloco.settings.texto | escape }}</a>
+            {%- else -%}
+              {{- bloco.settings.texto | escape -}}
+            {%- endif -%}
+          </span>
+          {%- assign bc_primeira = false -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <nav class="bc-servico__lado bc-servico__atalhos" aria-label="Serviços">
+      {%- for bloco in section.blocks -%}
+        {%- if bloco.type == 'atalho' -%}
+          <a href="{{ bloco.settings.link }}" {{ bloco.shopify_attributes }}>{{ bloco.settings.texto | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const msgs = document.querySelectorAll('#shopify-section-{{ section.id }} .bc-servico__mensagem');
+    if (msgs.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setInterval(() => {
+      msgs[i].classList.remove('is-on');
+      i = (i + 1) % msgs.length;
+      msgs[i].classList.add('is-on');
+    }, 4500);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Barra de serviço",
+  "class": "section-wrapper bc-servico",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "text", "id": "social_texto", "label": "Texto do link da esquerda", "default": "Saiba mais sobre a marca" },
+    { "type": "url", "id": "social_link", "label": "Link da esquerda" }
+  ],
+  "blocks": [
+    {
+      "type": "mensagem",
+      "name": "Mensagem",
+      "settings": [
+        { "type": "text", "id": "texto", "label": "Texto" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "atalho",
+      "name": "Link da direita",
+      "settings": [
+        { "type": "text", "id": "texto", "label": "Texto" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Barra de serviço" }]
+}
+{% endschema %}

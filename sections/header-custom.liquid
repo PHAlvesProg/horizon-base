@@ -31,6 +31,12 @@
       <span class="bc-onde-comprar__texto">Onde comprar</span>
     </a>
   {%- endcapture -%}
+  {%- if section.settings.bc_chat_link != blank -%}
+    <a class="bc-chat-botao" href="{{ section.settings.bc_chat_link }}"{% if section.settings.bc_chat_link contains '://' %} target="_blank" rel="noopener"{% endif %} aria-label="Abrir o chat com a Bebeconfort">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.5 11.8a7.7 7.7 0 0 1-8.3 7.7 8.7 8.7 0 0 1-3-.7L4 20.5l1.7-4.7a7.7 7.7 0 0 1-.8-3.4 7.7 7.7 0 0 1 8-7.6 7.7 7.7 0 0 1 7.6 7Z"/></svg>
+      <span>Chat</span>
+    </a>
+  {%- endif -%}
 {%- endif -%}
 {% liquid
   assign order = 'logo,menu,localization,search,drawer_search,actions'
@@ -1885,6 +1891,12 @@
       "id": "bc_busca_texto",
       "label": "Texto da barra de busca",
       "default": "Busque carrinho, cadeirinha, travel system"
+    },
+    {
+      "type": "url",
+      "id": "bc_chat_link",
+      "label": "Link do botão de chat",
+      "info": "Sem link, o botão não aparece"
     }
   ],
   "presets": []
