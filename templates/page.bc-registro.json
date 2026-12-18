@@ -49,7 +49,7 @@
             "alignment": "left",
             "type_preset": "custom",
             "font_size": "1.125rem",
-            "text_color": "#ffffff"
+            "text_color": "{{ settings.color_palette.color1 }}"
           },
           "blocks": {}
         }

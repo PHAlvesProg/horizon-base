@@ -612,3 +612,16 @@ product-card [ref='productTitleLink']:hover p { text-decoration: underline; text
   .bc-pdp__confianca li { padding: 10px 4px; font-size: 11px; }
   [id$='__bc_mais'] .text-block h2 { font-size: 26px; }
 }
+
+/* Etapa 14: Registro e Fale com a gente */
+[id$='__bc_faixa'] .section-background, [id$='__bc_topo']:has(.bc-ajuda-topo) .section-background { overflow: hidden; }
+[id$='__bc_faixa'] .section-background::before, [id$='__bc_topo']:has(.bc-ajuda-topo) .section-background::before { content: ""; position: absolute; border-radius: 50%; background: var(--bc-verde-tom); width: 46vmax; height: 46vmax; left: -12vmax; top: -22vmax; }
+[id$='__bc_faixa'] .section-background::after, [id$='__bc_topo']:has(.bc-ajuda-topo) .section-background::after { content: ""; position: absolute; background: var(--bc-verde-tom); width: min(760px, 70%); aspect-ratio: 343 / 161; right: -6%; bottom: -14%;
+  -webkit-mask: var(--bc-elefantes) center / contain no-repeat; mask: var(--bc-elefantes) center / contain no-repeat; }
+.bc-ajuda-topo__texto { color: var(--bc-deep); }
+
+@media (max-width: 749px) {
+  .bc-doc { grid-template-columns: 56px minmax(0, 1fr); }
+  .bc-doc > :first-child { grid-row: span 2; }
+  .bc-doc > :nth-child(3) { grid-column: 2; justify-self: start; }
+}
