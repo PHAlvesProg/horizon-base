@@ -30,7 +30,7 @@
         <div class="rte bc-faixa__rte">{{ section.settings.texto }}</div>
       {%- endif -%}
       {%- if section.settings.botao != blank -%}
-        <a class="button" href="{{ bc_perfil }}" target="_blank" rel="noopener">{{ section.settings.botao | escape }}</a>
+        <a class="button" href="{{ bc_perfil }}" target="_blank" rel="noopener">{% render 'bc-icone', icone: 'insta', class: 'bc-icone--sm' %}{{ section.settings.botao | escape }}</a>
       {%- endif -%}
     </div>
   </div>

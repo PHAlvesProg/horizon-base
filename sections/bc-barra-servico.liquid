@@ -3,7 +3,7 @@
     <div class="bc-servico__lado">
       {%- if section.settings.social_texto != blank -%}
         <a href="{{ section.settings.social_link }}" target="_blank" rel="noopener">
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">{% render 'icon', icon: 'instagram' %}</svg>
+          {% render 'bc-icone', icone: 'insta', class: 'bc-icone--sm' %}
           {{- section.settings.social_texto | escape -}}
         </a>
       {%- endif -%}

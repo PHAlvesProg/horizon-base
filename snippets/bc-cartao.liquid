@@ -29,9 +29,9 @@
     {%- when 'acoes' -%}
       {%- capture bc_comprar -%}{%- render 'bc-dados', produto: produto.handle, campo: 'comprar' -%}{%- endcapture -%}
       <div class="bc-cartao__acoes">
-        <a class="button-secondary bc-cartao__ver" href="{{ produto.url }}">Ver produto</a>
+        <a class="button-secondary bc-cartao__ver" href="{{ produto.url }}">Ver produto {% render 'bc-icone', icone: 'arrow-right', class: 'bc-icone--sm' %}</a>
         <a class="bc-cartao__comprar" href="{{ bc_comprar | strip | default: shop.metafields.custom.loja_oficial_url.value }}" target="_blank" rel="noopener">
-          <span class="svg-wrapper" aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+          <span class="svg-wrapper" aria-hidden="true">{% render 'bc-icone', icone: 'cart' %}</span>
           Comprar no Mercado Livre
         </a>
       </div>

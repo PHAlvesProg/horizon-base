@@ -22,7 +22,7 @@
       {%- endif -%}
     </div>
     {%- if section.settings.botao != blank -%}
-      <a class="button" href="{{ section.settings.link }}">{{ section.settings.botao | escape }}</a>
+      <a class="button" href="{{ section.settings.link }}">{% render 'bc-icone', icone: 'shield', class: 'bc-icone--sm' %}{{ section.settings.botao | escape }}</a>
     {%- endif -%}
   </div>
 </div>

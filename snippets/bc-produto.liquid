@@ -51,9 +51,9 @@
     {%- when 'confianca' -%}
       {%- capture anos -%}{%- render 'bc-dados', campo: 'garantia_anos' -%}{%- endcapture -%}
       <ul class="bc-pdp__confianca">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><b>{{ anos | strip }} anos de garantia</b><span>com registro</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b>Loja oficial</b><span>no Mercado Livre</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg><b>Atendimento</b><span>aqui no Brasil</span></li>
+        <li>{% render 'bc-icone', icone: 'shield' %}<b>{{ anos | strip }} anos de garantia</b><span>com registro</span></li>
+        <li>{% render 'bc-icone', icone: 'check' %}<b>Loja oficial</b><span>no Mercado Livre</span></li>
+        <li>{% render 'bc-icone', icone: 'message' %}<b>Atendimento</b><span>aqui no Brasil</span></li>
       </ul>
 
     {%- when 'acordeoes' -%}
@@ -133,7 +133,7 @@
                   {%- assign extra = anos | minus: fabrica -%}
                   <div class="bc-pdp__garantia">
                     <span>{{ fabrica }} {% if fabrica == 1 %}ano{% else %}anos{% endif %} de garantia de fábrica e mais {{ extra }} ao registrar o produto aqui no site, de graça.</span>
-                    <a href="{{ routes.root_url | append: '/pages/registre-seu-produto' | replace: '//', '/' }}?produto={{ h }}">Registrar este produto</a>
+                    <a href="{{ routes.root_url | append: '/pages/registre-seu-produto' | replace: '//', '/' }}?produto={{ h }}" class="bc-mais-link">Registrar este produto {% render 'bc-icone', icone: 'arrow-right', class: 'bc-icone--sm' %}</a>
                   </div>
                 {%- endif -%}
             {%- endcase -%}
@@ -170,7 +170,7 @@
       <div class="bc-barra" data-bc-barra>
         <b>{{ produto.title | escape }}</b>
         <a class="button bc-barra__botao" href="{{ comprar | strip | default: shop.metafields.custom.loja_oficial_url.value }}" target="_blank" rel="noopener">
-          <span class="svg-wrapper" aria-hidden="true">{{ 'icon-cart.svg' | inline_asset_content }}</span>Comprar
+          <span class="svg-wrapper" aria-hidden="true">{% render 'bc-icone', icone: 'cart' %}</span>Comprar
         </a>
       </div>
       <style>

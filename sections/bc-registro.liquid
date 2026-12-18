@@ -81,7 +81,7 @@
       </label>
       <p class="bc-form__erro" data-erro role="alert" hidden></p>
       <button class="button bc-form__enviar" type="submit">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        {% render 'bc-icone', icone: 'shield', class: 'bc-icone--sm' %}
         Ativar {{ bc_anos }} anos de garantia
       </button>
     </form>

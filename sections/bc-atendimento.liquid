@@ -18,15 +18,15 @@
         <h1 class="bc-ajuda-topo__titulo">{{ section.settings.titulo | escape }}</h1>
         {%- if section.settings.texto != blank -%}<p class="bc-ajuda-topo__texto">{{ section.settings.texto | escape }}</p>{%- endif -%}
         <label class="bc-ajuda-busca">
-          <span class="svg-wrapper" aria-hidden="true">{{ 'icon-search.svg' | inline_asset_content }}</span>
+          {% render 'bc-icone', icone: 'search' %}
           <span class="visually-hidden">Buscar dúvida</span>
           <input type="search" placeholder="{{ section.settings.busca | escape }}" autocomplete="off" data-bc-busca>
         </label>
         <nav class="bc-ajuda-nav" aria-label="Nesta página">
-          <a href="#duvidas">Dúvidas</a>
-          <a href="#manuais">Manuais</a>
-          <a href="#garantia">Garantia</a>
-          <a href="#contato">Fale com a gente</a>
+          <a href="#duvidas">{% render 'bc-icone', icone: 'info', class: 'bc-icone--sm' %}Dúvidas</a>
+          <a href="#manuais">{% render 'bc-icone', icone: 'book', class: 'bc-icone--sm' %}Manuais</a>
+          <a href="#garantia">{% render 'bc-icone', icone: 'shield', class: 'bc-icone--sm' %}Garantia</a>
+          <a href="#contato">{% render 'bc-icone', icone: 'message', class: 'bc-icone--sm' %}Fale com a gente</a>
         </nav>
       </div>
 
@@ -55,13 +55,13 @@
           endfor
           case t
             when 'Compra e entrega'
-              assign icone = 'truck'
+              assign icone = 'cart'
             when 'Garantia'
-              assign icone = 'check_box'
+              assign icone = 'shield'
             when 'Uso e cuidados'
-              assign icone = 'washing'
+              assign icone = 'sparkles'
             else
-              assign icone = 'question_mark'
+              assign icone = 'info'
           endcase
           assign grupos = grupos | append: '%%' | append: t | append: '~~-~~' | append: icone | append: '~~' | append: qs
         endfor
@@ -91,9 +91,9 @@
               <button type="button" role="tab" class="bc-duvidas__aba" id="bc-aba-{{ forloop.index0 }}" aria-controls="bc-grupo-{{ forloop.index0 }}" aria-selected="{{ forloop.first }}" data-aba>
                 {%- if c[1] != '-' -%}
                   {%- assign p = all_products[c[1]] -%}
-                  {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 96 | image_tag: alt: '', width: 40, height: 40, loading: 'lazy' }}{%- else -%}<span class="bc-duvidas__icone"></span>{%- endif -%}
+                  {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 96 | image_tag: alt: '', width: 40, height: 40, loading: 'lazy' }}{%- else -%}<span class="bc-duvidas__icone">{% render 'bc-icone', icone: 'info' %}</span>{%- endif -%}
                 {%- else -%}
-                  <span class="bc-duvidas__icone">{% render 'icon-or-image', icon: c[2], width: 20, class_name: '' %}</span>
+                  <span class="bc-duvidas__icone">{% render 'bc-icone', icone: c[2] %}</span>
                 {%- endif -%}
                 <span>{{ c[0] | escape }}</span>
                 <em>{{ qs.size }}</em>
@@ -120,8 +120,9 @@
           <p class="bc-duvidas__vazio" data-bc-vazio hidden>Nada encontrado com esse termo. Tente outra palavra ou <a href="#contato">fale com a gente</a>.</p>
           {%- if section.settings.mais_texto != blank -%}
             <div class="bc-duvidas__mais">
+              {% render 'bc-icone', icone: 'message' %}
               <span>{{ section.settings.mais_texto | escape }}</span>
-              <a href="#contato">Fale com a gente</a>
+              <a href="#contato">Fale com a gente {% render 'bc-icone', icone: 'arrow-right', class: 'bc-icone--sm' %}</a>
             </div>
           {%- endif -%}
         </div>
@@ -214,7 +215,7 @@
               {%- if titulos contains marca -%}{%- continue -%}{%- endif -%}
               {%- assign titulos = titulos | append: marca -%}
               <div class="bc-doc">
-                {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 112 | image_tag: alt: '', width: 56, height: 56, loading: 'lazy' }}{%- else -%}<span class="bc-doc__icone"></span>{%- endif -%}
+                {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 112 | image_tag: alt: '', width: 56, height: 56, loading: 'lazy' }}{%- else -%}<span class="bc-doc__icone">{% render 'bc-icone', icone: 'shield' %}</span>{%- endif -%}
                 <span><strong>{{ c[0] | escape }}</strong><small>{{ c[1] | escape }}</small></span>
                 {%- if c[2] != blank -%}
                   <a class="button-secondary" href="{{ c[2] | file_url }}" target="_blank" rel="noopener">PDF</a>
@@ -228,7 +229,7 @@
           {%- assign c = termo | strip | split: '::' -%}
           {%- if c[0] != blank -%}
             <div class="bc-doc">
-              <span class="bc-doc__icone">{% render 'icon-or-image', icon: 'check_box', width: 24, class_name: '' %}</span>
+              <span class="bc-doc__icone">{% render 'bc-icone', icone: 'shield' %}</span>
               <span><strong>{{ c[0] | escape }}</strong><small>{{ c[1] | escape }}</small></span>
               {%- if c[2] != blank -%}
                 <a class="button-secondary" href="{{ c[2] | file_url }}" target="_blank" rel="noopener">PDF</a>
@@ -312,22 +313,23 @@
               </fieldset>
               <p class="bc-form__erro" data-erro role="alert" hidden></p>
               <div class="bc-form__envio">
-                <button class="button bc-form__enviar" type="submit">Enviar mensagem</button>
+                <button class="button bc-form__enviar" type="submit">{% render 'bc-icone', icone: 'arrow-right', class: 'bc-icone--sm' %}Enviar mensagem</button>
                 {%- if section.settings.prazo != blank -%}<small>{{ section.settings.prazo | escape }}</small>{%- endif -%}
               </div>
             {%- endif -%}
           {%- endform -%}
 
           <aside class="bc-chat">
+            <span class="bc-chat__icone">{% render 'bc-icone', icone: 'message' %}</span>
             <strong>{{ section.settings.chat_titulo | escape }}</strong>
             {%- if section.settings.chat_texto != blank -%}<span>{{ section.settings.chat_texto | escape }}</span>{%- endif -%}
             {%- if section.settings.chat_link != blank -%}
-              <a class="button bc-form__enviar" href="{{ section.settings.chat_link }}" target="_blank" rel="noopener">{{ section.settings.chat_botao | escape }}</a>
+              <a class="button bc-form__enviar" href="{{ section.settings.chat_link }}" target="_blank" rel="noopener">{% render 'bc-icone', icone: 'message', class: 'bc-icone--sm' %}{{ section.settings.chat_botao | escape }}</a>
             {%- endif -%}
-            {%- if horario != blank -%}<small>{{ horario | escape }}</small>{%- endif -%}
+            {%- if horario != blank -%}<small>{% render 'bc-icone', icone: 'clock', class: 'bc-icone--sm' %}{{ horario | escape }}</small>{%- endif -%}
           </aside>
         </div>
-        {%- if section.settings.nota != blank -%}<p class="bc-contato__nota">{{ section.settings.nota | escape }}</p>{%- endif -%}
+        {%- if section.settings.nota != blank -%}<p class="bc-contato__nota">{% render 'bc-icone', icone: 'info', class: 'bc-icone--sm' %}{{ section.settings.nota | escape }}</p>{%- endif -%}
       </div>
 
       <script>

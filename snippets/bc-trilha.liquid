@@ -3,8 +3,8 @@
   <ol>
     <li><a href="{{ routes.root_url }}">Início</a></li>
     {%- if pai_url != blank -%}
-      <li><a href="{{ pai_url }}">{{ pai_titulo | escape }}</a></li>
+      <li>{% render 'bc-icone', icone: 'chevron-right', class: 'bc-icone--sm' %}<a href="{{ pai_url }}">{{ pai_titulo | escape }}</a></li>
     {%- endif -%}
-    <li aria-current="page">{{ atual | escape }}</li>
+    <li aria-current="page">{% render 'bc-icone', icone: 'chevron-right', class: 'bc-icone--sm' %}{{ atual | escape }}</li>
   </ol>
 </nav>
